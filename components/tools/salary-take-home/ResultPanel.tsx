@@ -36,7 +36,11 @@ export function ResultPanel({
 
   return (
     <div className="space-y-6">
-      <div id="salary-result" className="rounded-xl border bg-card p-6 sm:p-8">
+      <div
+        id="salary-result"
+        tabIndex={-1}
+        className="rounded-xl border bg-card p-6 sm:p-8"
+      >
         <div className="text-center">
           <p className="text-sm font-medium text-muted-foreground">
             年間手取り額（概算）
