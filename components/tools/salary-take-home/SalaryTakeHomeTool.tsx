@@ -19,7 +19,7 @@ import {
   decodeInputFromParams,
   encodeInputToParams,
 } from "@/lib/calculators/salary-take-home/schema";
-import { formatManYen } from "@/lib/format";
+import { formatManYen, formatYen } from "@/lib/format";
 import { useUrlSyncedInput } from "@/lib/hooks/use-url-synced-input";
 
 import { InputPanel } from "./InputPanel";
@@ -65,7 +65,29 @@ export function SalaryTakeHomeTool() {
           </CardAction>
         </CardHeader>
         <CardContent>
-          <InputPanel key={resetKey} value={input} onChange={update} />
+          <InputPanel
+            key={resetKey}
+            value={input}
+            onChange={update}
+            summary={
+              <div className="flex min-h-11 items-center justify-between gap-3 rounded-lg bg-muted px-3 lg:hidden">
+                <span className="text-sm text-muted-foreground">
+                  年間手取り（概算）
+                </span>
+                <a
+                  href="#salary-result"
+                  className="rounded-sm text-base font-bold text-primary tabular-nums focus-ring hover:underline"
+                >
+                  {state === "ok"
+                    ? formatYen(result.netIncome)
+                    : state === "empty"
+                      ? "年収を入力"
+                      : "計算できません"}
+                  <span className="sr-only">（結果の明細へ移動）</span>
+                </a>
+              </div>
+            }
+          />
         </CardContent>
       </Card>
 

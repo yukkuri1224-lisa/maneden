@@ -26,9 +26,11 @@ import { formatManYen } from "@/lib/format";
 interface InputPanelProps {
   value: SalaryTakeHomeInput;
   onChange: (patch: Partial<SalaryTakeHomeInput>) => void;
+  /** 年収欄の直後に置く結果の要約（lg 未満で結果が画面外にあるとき用） */
+  summary?: React.ReactNode;
 }
 
-export function InputPanel({ value, onChange }: InputPanelProps) {
+export function InputPanel({ value, onChange, summary }: InputPanelProps) {
   return (
     <div className="space-y-6">
       <SliderField
@@ -44,6 +46,7 @@ export function InputPanel({ value, onChange }: InputPanelProps) {
         groupDigits
         onChange={(v) => onChange({ income: v })}
       />
+      {summary}
 
       <div className="space-y-2">
         <Label>都道府県（健康保険料率）</Label>
