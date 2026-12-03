@@ -70,7 +70,8 @@ jobs:
             git commit -m "test(e2e): 期待画像を CI の環境で撮り直す"
             git push
             # GITHUB_TOKEN の push では CI が自動で走らないので、手動実行で同じコミットを検証する
-            gh workflow run ci.yml --ref "${{ github.event.pull_request.head.ref }}"
+            gh workflow run ci.yml --ref "${{ github.event.pull_request.head.ref }}" \
+              || echo "CI を手動実行できなかった（ci.yml が main にない間は、次の push で CI が走る）"
           fi
 
       - name: ラベルを外す
