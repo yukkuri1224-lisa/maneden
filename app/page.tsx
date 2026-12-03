@@ -316,7 +316,17 @@ export default function Home() {
                   </span>
                   <span className="min-w-0">
                     <span className="line-clamp-2 font-medium transition-colors group-hover:text-primary">
-                      {formatCompanyName(company.name)}
+                      {formatCompanyName(company.name)
+                        .split(/(株式会社)/)
+                        .map((part, i) =>
+                          part === "株式会社" ? (
+                            <span key={i} className="whitespace-nowrap">
+                              {part}
+                            </span>
+                          ) : (
+                            part
+                          ),
+                        )}
                     </span>
                     <span className="text-xs text-muted-foreground sm:hidden">
                       {company.industry}
