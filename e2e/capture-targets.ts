@@ -63,8 +63,18 @@ export const CAPTURE_TARGETS: CaptureTarget[] = [
       },
       // 結果: 年収 800 万円を入力したあとの計算結果
       { name: "result", act: (page) => typeIncome(page, "8000000") },
-      // エラー: 数値でない文字を入力したとき（現状は黙って最小値に戻る）
+      // エラー: 数値でない文字を入力したとき（欄の下にエラー文、計算は直前の値のまま）
       { name: "error", segments: 2, act: (page) => typeIncome(page, "abc") },
+      // エラー: 上限（3,000 万円）を超えたとき
+      {
+        name: "error-range",
+        segments: 2,
+        act: (page) => typeIncome(page, "40000000"),
+      },
+      // 年収 0 円: 結果の代わりに入力の案内
+      { name: "zero", query: "inc=0", segments: 2 },
+      // 社会保険料の下限で手取りが負になる年収: 計算できない理由を表示
+      { name: "below-floor", query: "inc=100000", segments: 2 },
       { name: "dark", dark: true, segments: 2 },
     ],
   },

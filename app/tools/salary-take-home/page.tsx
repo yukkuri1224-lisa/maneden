@@ -138,7 +138,9 @@ export default function SalaryTakeHomePage() {
           >
             上場企業の平均年収ランキング
           </Link>
-          から、気になる企業の年収で手取りをすぐ試せます。
+          {"から、"}
+          <span className="whitespace-nowrap">気になる企業</span>
+          {"の年収で手取りをすぐ試せます。"}
           <Link
             href="/take-home"
             className="whitespace-nowrap text-primary underline"
