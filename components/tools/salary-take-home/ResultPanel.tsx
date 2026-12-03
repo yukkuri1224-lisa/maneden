@@ -43,9 +43,11 @@ export function ResultPanel({
           </p>
           {state === "ok" && (
             <>
-              <p className="answer-underline mt-2 text-4xl font-bold text-primary sm:text-6xl">
+              {/* .answer-underline（globals.css）は生成されるユーティリティより後に出力され、
+                  同じ詳細度の sm:decoration-2 を打ち消すため、! で 2px を優先させる */}
+              <p className="answer-underline mt-2 text-4xl font-bold text-primary sm:text-6xl sm:decoration-2!">
                 {Math.round(net).toLocaleString("ja-JP")}
-                <span className="ml-0.5 text-2xl sm:text-4xl">円</span>
+                <span className="text-2xl sm:text-4xl">円</span>
               </p>
               <p className="mt-4 text-sm text-muted-foreground">
                 手取り率{" "}
