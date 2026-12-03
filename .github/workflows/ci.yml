@@ -58,6 +58,18 @@ jobs:
 
       - name: Playwright のブラウザ
         run: pnpm exec playwright install --with-deps chromium
+      # 期待画像は Ubuntu 24.04 + 次のフォントの環境で作った。Web フォントにない文字（記号など）は
+      # system-ui / sans-serif の代替フォントで描かれるので、同じフォントと設定を入れて描画をそろえる（e2e/fontconfig/README.md）
+      - name: 期待画像と同じフォント
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            fonts-dejavu-core fonts-liberation fonts-liberation2 fonts-inter \
+            fonts-jetbrains-mono fonts-crosextra-caladea fonts-crosextra-carlito \
+            fonts-ipafont-gothic fonts-wqy-zenhei fonts-noto-color-emoji \
+            fonts-tlwg-loma-otf fonts-unifont fonts-freefont-ttf
+          sudo cp e2e/fontconfig/*.conf /etc/fonts/conf.d/
+          sudo fc-cache -f
+          fc-match sans-serif; fc-match system-ui; fc-match serif
       - name: 操作の E2E とアクセシビリティ
         run: pnpm exec playwright test e2e/behavior.spec.ts e2e/a11y.spec.ts --project=sp --project=pc
       - name: 見た目の回帰
