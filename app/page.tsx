@@ -18,7 +18,8 @@ import { siteConfig } from "@/lib/site-config";
 import { getToolById, toolCategories, tools } from "@/lib/tools-registry";
 import { guides } from "@/lib/guides";
 import { companies } from "@/lib/companies/data";
-import { formatManYen } from "@/lib/format";
+import { calculateSalaryTakeHome } from "@/lib/calculators/salary-take-home";
+import { formatManYen, formatYen } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 // トップは最重要 URL。canonical と、SERPスニペットを使い切る説明文を明示する。
@@ -67,12 +68,19 @@ const faqs = [
   },
 ];
 
-/** ヒーローの明細（会社員の手取り計算ツールで年収500万円・東京都・独身・39歳以下を計算した値） */
+/** ヒーローの明細（会社員の手取り計算ツールと同じ関数で、年収500万円・東京都・独身・39歳以下を計算） */
+const SAMPLE_INCOME = 5_000_000;
+const sample = calculateSalaryTakeHome({
+  income: SAMPLE_INCOME,
+  isOver40: false,
+  hasSpouse: false,
+  dependents: 0,
+});
 const sampleLedger = [
-  { label: "額面年収", value: "5,000,000円" },
-  { label: "社会保険料", value: "−723,148円" },
-  { label: "所得税", value: "−130,700円" },
-  { label: "住民税", value: "−245,600円" },
+  { label: "額面年収", value: formatYen(SAMPLE_INCOME) },
+  { label: "社会保険料", value: `−${formatYen(sample.socialInsurance)}` },
+  { label: "所得税", value: `−${formatYen(sample.incomeTax)}` },
+  { label: "住民税", value: `−${formatYen(sample.residentTax)}` },
 ];
 
 export default function Home() {
@@ -151,16 +159,20 @@ export default function Home() {
             <dl className="mt-4 flex flex-col gap-3 text-sm sm:text-base">
               {sampleLedger.map((row) => (
                 <div key={row.label} className="ledger-row">
-                  <dt className="text-muted-foreground">{row.label}</dt>
-                  <span className="ledger-leader" aria-hidden />
+                  <dt className="flex flex-1 items-baseline gap-2 text-muted-foreground">
+                    <span className="shrink-0">{row.label}</span>
+                    <span className="ledger-leader" aria-hidden />
+                  </dt>
                   <dd className="tabular-nums">{row.value}</dd>
                 </div>
               ))}
               <div className="ledger-row mt-2 border-t pt-4">
-                <dt className="font-medium">手取り</dt>
-                <span className="ledger-leader" aria-hidden />
+                <dt className="flex flex-1 items-baseline gap-2 font-medium">
+                  <span className="shrink-0">手取り</span>
+                  <span className="ledger-leader" aria-hidden />
+                </dt>
                 <dd className="answer-underline text-2xl font-bold text-primary tabular-nums sm:text-3xl">
-                  3,900,552円
+                  {formatYen(sample.netIncome)}
                 </dd>
               </div>
             </dl>
