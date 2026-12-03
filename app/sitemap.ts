@@ -4,6 +4,7 @@ import { INDUSTRY_SLUGS, NO_HUB_INDUSTRIES } from "@/lib/companies/industries";
 import { guides } from "@/lib/guides";
 import { BONUS_LEVELS } from "@/lib/longtail/bonus-levels";
 import { INCOME_LEVELS } from "@/lib/longtail/levels";
+import { MONTHLY_LEVELS } from "@/lib/longtail/monthly-levels";
 import { siteConfig } from "@/lib/site-config";
 import { tools } from "@/lib/tools-registry";
 
@@ -24,6 +25,7 @@ const SITE_UPDATED = new Date("2026-08-13"); // トップ・ツール・法務�
 const DATA_UPDATED = new Date("2026-08-06"); // 企業年収データ（一覧・業種ハブ）
 const TRUST_UPDATED = new Date("2026-11-27"); // 編集方針・計算方法と検証
 const LONGTAIL_UPDATED = new Date("2026-08-13"); // 年収別ロングテール（手取り・ふるさと納税）
+const MONTHLY_UPDATED = new Date("2026-12-03"); // 月収別の手取り（/monthly/{月収}）
 const BONUS_UPDATED = new Date("2026-12-03"); // 額面別ボーナス手取り（/bonus/{額面}）
 
 type Entry = { path: string; priority: number; lastModified: Date };
@@ -80,6 +82,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: LONGTAIL_UPDATED,
       },
     ]),
+    { path: "/monthly", priority: 0.6, lastModified: MONTHLY_UPDATED },
+    ...MONTHLY_LEVELS.map((l) => ({
+      path: `/monthly/${l.slug}`,
+      priority: 0.6,
+      lastModified: MONTHLY_UPDATED,
+    })),
     ...BONUS_LEVELS.map((l) => ({
       path: `/bonus/${l.slug}`,
       priority: 0.6,
