@@ -49,7 +49,7 @@ CI は結果を出すだけで、赤のままでもマージはできてしま�
 
 - Require a pull request before merging
 - Require status checks to pass: `検証（静的検査・単体・ビルド・SEO・E2E）`
-- `依存の脆弱性` は Next.js を更新して緑になってから必須にする（`IMPOSSIBLE.md` を参照）
+- `依存の脆弱性（本番依存、high 以上）` も必須にする（Next.js の更新で緑になった）
 
 ## 期待画像を更新するとき
 
