@@ -104,7 +104,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a
           href="#main"
-          className="sr-only rounded-lg bg-background px-4 text-sm font-medium focus-ring focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:border focus:border-input"
+          className="sr-only rounded-lg bg-background text-sm font-medium focus-ring focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:border focus:border-input focus:px-4"
         >
           本文へスキップ
         </a>
