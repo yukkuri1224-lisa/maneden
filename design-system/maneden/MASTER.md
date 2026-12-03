@@ -86,9 +86,10 @@ UI UX Pro Max（`.claude/skills/ui-ux-pro-max`）の検索結果を出発点に�
 - セレクト: 値ではなくラベルを表示する（Base UI `Select` に `items` を渡す）。
 - 入力欄・ラジオ・スイッチ: 枠は `border-input`（3:1 以上）。地は透明（ダークも同じ）。無効時は `bg-muted` + `opacity-50`。
 - タブ: 列は `bg-muted`、非アクティブの文字は `text-muted-foreground`、選択中は `bg-card` + `ring-1 ring-input`（影なし）。
-- フォーカス: `app/globals.css` の 2 つのユーティリティだけを使う。消さない。
+- フォーカス: `app/globals.css` の 3 つのユーティリティだけを使う。消さない。
   - `focus-ring`: 押せる部品。`outline: 2px solid var(--ring); outline-offset: 2px`（塗りボタンでも隙間を挟んで見える）
   - `focus-field`: 入力欄・セレクト。`outline: 2px solid var(--ring); outline-offset: -1px`（枠そのものが藍になる）
+  - `focus-inset`: 親が `overflow-hidden` で外側の線が切れるリンク（ガイドの格子のセルなど）。`outline: 2px solid var(--ring); outline-offset: -2px`
   - `ring-3 ring-ring/50` のような半透明のリングは使わない。
 - モーション: 150〜200ms の色・不透明度の変化のみ。`transition-all` は使わず、変わるプロパティを列挙する
   （例 `transition-[color,background-color,border-color,box-shadow,opacity,transform]`、`transition-colors`）。

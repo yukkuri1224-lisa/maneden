@@ -179,7 +179,7 @@ export default function Home() {
             {salaryTool && (
               <Link
                 href={salaryTool.href}
-                className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-primary hover:underline"
+                className="mt-6 inline-flex min-h-11 items-center gap-1 rounded-sm text-sm font-medium text-primary focus-ring hover:underline"
               >
                 自分の年収で計算する
                 <ChevronRight className="size-4" aria-hidden />
@@ -266,12 +266,12 @@ export default function Home() {
               <li key={g.slug} className="bg-card">
                 <Link
                   href={g.href}
-                  className="group flex h-full flex-col p-5 sm:p-6"
+                  className="group flex h-full flex-col p-5 focus-inset sm:p-6"
                 >
                   <span className="text-xs text-muted-foreground">
                     読了 約{g.readingMinutes}分
                   </span>
-                  <span className="mt-2 font-heading text-lg leading-snug font-semibold group-hover:text-primary">
+                  <span className="mt-2 font-heading text-lg leading-snug font-semibold transition-colors group-hover:text-primary">
                     {g.shortTitle}
                   </span>
                   <span className="mt-2 line-clamp-3 text-sm text-muted-foreground">
@@ -297,7 +297,7 @@ export default function Home() {
               <li key={company.slug} className="border-b">
                 <Link
                   href={`/companies/${company.slug}`}
-                  className="group grid min-h-11 grid-cols-[2rem_1fr_auto] items-center gap-3 py-3 sm:grid-cols-[2.5rem_1fr_12rem_auto]"
+                  className="group grid min-h-11 grid-cols-[2rem_1fr_auto] items-center gap-3 rounded-sm py-3 focus-ring sm:grid-cols-[2.5rem_1fr_12rem_auto]"
                 >
                   <span className="font-heading text-lg text-muted-foreground tabular-nums">
                     {index + 1}
@@ -383,7 +383,7 @@ export default function Home() {
             {featured && (
               <Link
                 href={featured.href}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary-foreground px-6 font-medium text-primary transition-opacity hover:opacity-90 focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-md bg-primary-foreground px-6 font-medium text-primary transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
               >
                 無料でシミュレーション
                 <ArrowRight className="size-4" aria-hidden />
