@@ -20,7 +20,7 @@ import { getToolById, toolCategories, tools } from "@/lib/tools-registry";
 import { guides } from "@/lib/guides";
 import { companies } from "@/lib/companies/data";
 import { calculateSalaryTakeHome } from "@/lib/calculators/salary-take-home";
-import { formatManYen, formatYen } from "@/lib/format";
+import { formatCompanyName, formatManYen, formatYen } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 // トップは最重要 URL。canonical と、SERPスニペットを使い切る説明文を明示する。
@@ -315,8 +315,8 @@ export default function Home() {
                     {index + 1}
                   </span>
                   <span className="min-w-0">
-                    <span className="block truncate font-medium group-hover:text-primary">
-                      {company.name}
+                    <span className="line-clamp-2 font-medium transition-colors group-hover:text-primary">
+                      {formatCompanyName(company.name)}
                     </span>
                     <span className="text-xs text-muted-foreground sm:hidden">
                       {company.industry}
