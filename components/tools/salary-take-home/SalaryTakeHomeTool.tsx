@@ -78,7 +78,7 @@ export function SalaryTakeHomeTool() {
           <CardContent>
             {state === "ok" && (
               <LazyMount placeholderClassName="h-56 w-full animate-pulse rounded-lg bg-muted">
-                <BreakdownChart result={result} />
+                <BreakdownChart result={result} income={input.income} />
               </LazyMount>
             )}
             {state === "empty" && (
