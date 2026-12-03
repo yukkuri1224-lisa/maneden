@@ -41,6 +41,7 @@ export function InputPanel({ value, onChange }: InputPanelProps) {
         unit="円"
         format={(v) => formatManYen(v, 0)}
         hint="ボーナス込みの年間総支給額"
+        groupDigits
         onChange={(v) => onChange({ income: v })}
       />
 

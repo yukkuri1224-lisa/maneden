@@ -7,7 +7,13 @@ import { SliderField } from "@/components/common/SliderField";
 import { formatManYen } from "@/lib/format";
 
 // 手取りツールの年収欄と同じ条件（0〜3,000 万円、既定 500 万円）で共通部品の挙動を固定する。
-function Harness({ onChange }: { onChange: (value: number) => void }) {
+function Harness({
+  onChange,
+  groupDigits,
+}: {
+  onChange: (value: number) => void;
+  groupDigits?: boolean;
+}) {
   const [value, setValue] = useState(5_000_000);
   return (
     <SliderField
@@ -20,6 +26,7 @@ function Harness({ onChange }: { onChange: (value: number) => void }) {
       unit="円"
       format={(v) => formatManYen(v, 0)}
       hint="ボーナス込みの年間総支給額"
+      groupDigits={groupDigits}
       onChange={(v) => {
         onChange(v);
         setValue(v);
@@ -28,10 +35,10 @@ function Harness({ onChange }: { onChange: (value: number) => void }) {
   );
 }
 
-function setup() {
+function setup({ groupDigits }: { groupDigits?: boolean } = {}) {
   const onChange = vi.fn();
   const user = userEvent.setup();
-  render(<Harness onChange={onChange} />);
+  render(<Harness onChange={onChange} groupDigits={groupDigits} />);
   const field = screen.getByRole("textbox", { name: "年収（額面）" });
   return { onChange, user, field };
 }
@@ -91,5 +98,23 @@ describe("SliderField", () => {
 
     expect(onChange).toHaveBeenLastCalledWith(8_000_000);
     expect(document.getElementById("income-error")).toBeNull();
+  });
+
+  it("groupDigits を渡すと、blur 後に桁区切りで表示する", async () => {
+    const { onChange, user, field } = setup({ groupDigits: true });
+    expect(field).toHaveValue("5,000,000");
+
+    await user.clear(field);
+    await user.type(field, "8000000");
+    expect(field).toHaveValue("8000000");
+
+    await user.tab();
+    expect(onChange).toHaveBeenLastCalledWith(8_000_000);
+    expect(field).toHaveValue("8,000,000");
+  });
+
+  it("groupDigits がなければ桁区切りなしのまま（他ツールの既定）", () => {
+    const { field } = setup();
+    expect(field).toHaveValue("5000000");
   });
 });

@@ -24,6 +24,7 @@ export function SliderField({
   unit,
   format,
   hint,
+  groupDigits = false,
   onChange,
 }: {
   id: string;
@@ -35,6 +36,8 @@ export function SliderField({
   unit: string;
   format: (value: number) => string;
   hint?: string;
+  /** 欄の表示を「8,000,000」のように桁区切りにする（打っている間は打った文字のまま） */
+  groupDigits?: boolean;
   onChange: (value: number) => void;
 }) {
   const clampNum = (n: number) =>
@@ -77,6 +80,11 @@ export function SliderField({
     return { ok: true, value: n };
   };
 
+  const display =
+    groupDigits && Number.isInteger(value)
+      ? value.toLocaleString("ja-JP")
+      : String(value);
+
   const check = draft === null ? null : validate(draft);
   const message = showError && check && !check.ok ? check.message : null;
   const describedBy =
@@ -109,7 +117,7 @@ export function SliderField({
           id={id}
           type="text"
           inputMode="decimal"
-          value={draft ?? value}
+          value={draft ?? display}
           aria-invalid={message ? true : undefined}
           aria-describedby={describedBy}
           onChange={(e) => {
