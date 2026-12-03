@@ -53,5 +53,9 @@ CI は結果を出すだけで、赤のままでもマージはできてしま�
 
 ## 期待画像を更新するとき
 
-見た目を意図して変えた PR では、`pnpm test:visual:update` で期待画像を更新してコミットする。
-期待画像は Linux（CI と同じ環境）で作ったものなので、Windows の手元で撮り直さないこと。
+見た目を意図して変えた PR に `update-snapshots` ラベルを付ける。CI と同じ環境（Ubuntu 24.04、Playwright 標準の
+Chrome、`e2e/fontconfig/` のフォント設定）で期待画像を撮り直し、PR のブランチにコミットする（`.github/workflows/update-snapshots.yml`）。
+撮り直した画像は PR の Files changed で前後を見比べて確認する。
+
+手元や作業環境で `pnpm test:visual:update` を使わないこと。ブラウザの版やフォントが違うと、CI とは 1% 前後ずれた画像になる
+（`IMPOSSIBLE.md` の 9）。手元の `pnpm test:visual` は、差分の傾向を見る参考として使う。
