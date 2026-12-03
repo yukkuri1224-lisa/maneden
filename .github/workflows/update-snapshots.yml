@@ -28,9 +28,10 @@ jobs:
       NEXT_PUBLIC_SITE_URL: https://maneden.com
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
+      # CI と同じく「PR を main にマージした状態」で撮る（CI が比べる対象と同じもの）
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
+          persist-credentials: false
 
       - uses: pnpm/action-setup@v4
         with:
@@ -60,7 +61,16 @@ jobs:
       - name: 変わった画像をコミット
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # ブランチ名はシェルに直接埋め込まず、環境変数で渡す（スクリプト注入を防ぐ）
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
+          # 撮った画像を PR のブランチにコミットする
+          git clone --depth 1 --branch "$HEAD_REF" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" ../head
+          rm -rf ../head/e2e/__screenshots__
+          cp -r e2e/__screenshots__ ../head/e2e/__screenshots__
+          cd ../head
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add e2e/__screenshots__
@@ -70,7 +80,7 @@ jobs:
             git commit -m "test(e2e): 期待画像を CI の環境で撮り直す"
             git push
             # GITHUB_TOKEN の push では CI が自動で走らないので、手動実行で同じコミットを検証する
-            gh workflow run ci.yml --ref "${{ github.event.pull_request.head.ref }}" \
+            gh workflow run ci.yml --ref "$HEAD_REF" \
               || echo "CI を手動実行できなかった（ci.yml が main にない間は、次の push で CI が走る）"
           fi
 
@@ -78,4 +88,5 @@ jobs:
         if: ${{ always() }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X DELETE "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update-snapshots" || true
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels/update-snapshots" || true
