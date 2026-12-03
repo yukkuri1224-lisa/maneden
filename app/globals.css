@@ -192,6 +192,14 @@
   }
 }
 
+/* 親が overflow-hidden の中のリンク（罫線で区切った格子のセル）: 線をセルの内側に描く */
+@utility focus-inset {
+  &:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: -2px;
+  }
+}
+
 @layer utilities {
   /* 明細の行: 項目名と金額を点線リーダーでつなぐ */
   .ledger-row {

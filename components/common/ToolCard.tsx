@@ -63,10 +63,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
   return (
     <Link
       href={tool.href}
-      className={cn(
-        className,
-        "group rounded-sm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none",
-      )}
+      className={cn(className, "group rounded-sm focus-ring")}
     >
       {body}
     </Link>

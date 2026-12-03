@@ -21,6 +21,9 @@ test.skip(
   `UI_TARGET に ${CAPTURE_TARGETS.map((t) => t.name).join(" / ")} のどれかを指定してください`,
 );
 
+/** 固定ヘッダーの高さ（components/common/Header.tsx の h-16） */
+const STICKY_HEADER_PX = 64;
+
 const outDir = join("reviews", targetName ?? "_", `cycle-${cycle}`);
 
 // 同じ周回を撮り直したときに古い画像が混ざらないよう、先に空にする
@@ -80,7 +83,12 @@ for (const vp of CAPTURE_VIEWPORTS) {
         () => document.documentElement.scrollHeight,
       );
       const limit = state.segments ?? target!.maxSegments;
-      const count = Math.min(Math.ceil(fullHeight / vp.height), limit);
+      // 固定ヘッダー（h-16 = 64px）の下に隠れる帯が出ないよう、送り幅をその分だけ短くする（home cycle-1 で確認）
+      const step = vp.height - STICKY_HEADER_PX;
+      const count = Math.min(
+        Math.ceil((fullHeight - vp.height) / step) + 1,
+        limit,
+      );
       const dir = join(outDir, vp.name);
       mkdirSync(dir, { recursive: true });
       for (let i = 0; i < count; i++) {
@@ -90,7 +98,7 @@ for (const vp of CAPTURE_VIEWPORTS) {
         );
         // 実際にスクロールしてから画面を撮る。fullPage の切り出しだと、横スクロール枠の
         // 中身（早見表など）が描かれずに空白になることがあった（cycle-1 で確認）
-        await page.evaluate((y) => window.scrollTo(0, y), i * vp.height);
+        await page.evaluate((y) => window.scrollTo(0, y), i * step);
         await page.waitForTimeout(150);
         await page.screenshot({
           path: file,

@@ -102,8 +102,16 @@ export default function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <a
+          href="#main"
+          className="sr-only rounded-lg bg-background text-sm font-medium focus-ring focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:border focus:border-input focus:px-4"
+        >
+          本文へスキップ
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="main" tabIndex={-1} className="flex-1 outline-hidden">
+          {children}
+        </main>
         <Footer />
         <Analytics />
         <SpeedInsights />
