@@ -72,9 +72,15 @@ export function ResultPanel({
                 手取りを計算できない年収です
               </p>
               <p className="mx-auto mt-3 max-w-md text-sm text-muted-foreground">
-                社会保険料には下限があり、年収{formatYen(income)}
-                では社会保険料（年{formatYen(result.socialInsurance)}
-                ）が年収を上回ります。このツールは、会社の健康保険・厚生年金に加入する会社員を前提にしています。
+                社会保険料には下限があり、
+                <span className="whitespace-nowrap">
+                  年収{formatYen(income)}
+                </span>
+                では社会保険料
+                <span className="whitespace-nowrap">
+                  （年{formatYen(result.socialInsurance)}）
+                </span>
+                が年収を上回ります。このツールは、会社の健康保険・厚生年金に加入する会社員を前提にしています。
               </p>
             </>
           )}
