@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { AdSlot } from "@/components/common/AdSlot";
@@ -14,6 +15,7 @@ import {
   buildBonusTable,
 } from "@/lib/calculators/bonus-take-home/reference";
 import { formatManYen } from "@/lib/format";
+import { BONUS_LEVELS, getBonusLevel } from "@/lib/longtail/bonus-levels";
 import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
@@ -112,7 +114,7 @@ export default function BonusTakeHomePage() {
 
       <AdSlot className="mt-10" />
 
-      <section className="mt-14">
+      <section id="bonus-table" className="mt-14 scroll-mt-24">
         <h2 className="text-xl font-bold">ボーナス手取り 額面別早見表</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           ボーナス（賞与）の額面ごとに、社会保険料・所得税を引いた
@@ -152,7 +154,16 @@ export default function BonusTakeHomePage() {
                     scope="row"
                     className="px-3 py-2.5 text-left font-semibold whitespace-nowrap tabular-nums"
                   >
-                    {formatManYen(row.amount, 0)}
+                    {getBonusLevel(String(row.amount / 10_000)) ? (
+                      <Link
+                        href={`/bonus/${row.amount / 10_000}`}
+                        className="text-primary underline-offset-4 hover:underline"
+                      >
+                        {formatManYen(row.amount, 0)}
+                      </Link>
+                    ) : (
+                      formatManYen(row.amount, 0)
+                    )}
                   </th>
                   <td className="px-3 py-2.5 text-right whitespace-nowrap text-muted-foreground tabular-nums">
                     -{row.socialInsurance.toLocaleString("ja-JP")}円
@@ -175,6 +186,21 @@ export default function BonusTakeHomePage() {
           ※
           社会保険料は協会けんぽ令和8年度・東京都の料率での概算、所得税は賞与によって増える年間所得税額からの概算です。手取り率は月給や年収・扶養で変わります。ご自身の条件は上のシミュレーターで計算してください。
         </p>
+        <nav aria-label="額面別のボーナス手取り" className="mt-6">
+          <h3 className="text-base font-bold">額面ごとの詳しい内訳</h3>
+          <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+            {BONUS_LEVELS.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/bonus/${l.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-md border px-3 hover:bg-muted"
+                >
+                  ボーナス{l.man}万円の手取り
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
 
       <div className="mt-14 space-y-12">
