@@ -1,0 +1,27 @@
+# 依存パッケージと GitHub Actions の更新を週 1 回 PR で提案する。
+# セキュリティ修正はこの設定とは別に、見つかりしだい PR が作られる（リポジトリ設定で有効化が必要）。
+# 更新 PR も CI を通ってからマージする。見た目が変わる更新は期待画像の承認が必要。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # メジャー更新は破壊的変更の確認が要るので、手で計画して上げる
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Tokyo

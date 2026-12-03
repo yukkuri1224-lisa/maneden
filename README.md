@@ -26,6 +26,9 @@ pnpm test          # Vitest
 pnpm run format    # Prettier で整形
 ```
 
+検証の全体（CI・ビルド後の SEO 検査・操作の E2E・見た目の回帰）は [`docs/verification.md`](./docs/verification.md)。
+`pnpm verify` で CI と同じ検査を手元で一度に回せる。試して失敗したことの記録は [`IMPOSSIBLE.md`](./IMPOSSIBLE.md)。
+
 ## ディレクトリ構成
 
 - `app/` — App Router のページ・レイアウト・`sitemap.ts` / `robots.ts`
