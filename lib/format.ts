@@ -36,3 +36,11 @@ export function formatFiscalYear(raw?: string): string | undefined {
   if (iso) return `${iso[1]}年${Number(iso[2])}月期`;
   return raw;
 }
+
+/**
+ * 企業名の表示用。全角英数字・全角記号・全角スペースを半角にそろえる（NFKC）。
+ * 元データ（lib/companies）は有価証券報告書の表記のまま変えない。
+ */
+export function formatCompanyName(name: string): string {
+  return name.normalize("NFKC");
+}
