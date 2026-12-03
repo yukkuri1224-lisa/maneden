@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 
@@ -113,8 +114,11 @@ export default function Home() {
       <section className="border-b">
         <Container className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
           <div>
-            <p className="flex items-center gap-3 text-sm text-muted-foreground">
-              <span className="h-px w-8 bg-highlight" aria-hidden />
+            <p className="flex items-start gap-3 text-sm text-muted-foreground">
+              <span
+                className="mt-[0.8em] h-px w-8 shrink-0 bg-highlight"
+                aria-hidden
+              />
               登録不要・無料・入力はブラウザの中だけで計算
             </p>
             <h1 className="mt-5 text-[1.75rem] font-bold sm:text-4xl lg:text-[2.75rem]">
@@ -290,7 +294,15 @@ export default function Home() {
         <Container>
           <SectionHeading
             title="企業の平均年収を調べる"
-            lead={`上場企業${companies.length.toLocaleString("ja-JP")}社の平均年収を、有価証券報告書のデータから掲載しています。気になる企業の手取り額も、その場で計算できます。`}
+            lead={
+              <>
+                {`上場企業${companies.length.toLocaleString("ja-JP")}社の平均年収を、`}
+                <span className="whitespace-nowrap">有価証券報告書</span>
+                {"のデータから掲載しています。気になる企業の手取り額も、"}
+                <span className="whitespace-nowrap">その場で</span>
+                {"計算できます。"}
+              </>
+            }
           />
           <ol className="mt-10 max-w-3xl border-t">
             {topCompanies.map((company, index) => (
@@ -371,13 +383,17 @@ export default function Home() {
       {/* ===== CTA ===== */}
       <section className="pb-8">
         <Container>
-          <div className="flex flex-col gap-6 rounded-md bg-primary px-6 py-10 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:px-10">
+          <div className="flex flex-col gap-6 rounded-xl bg-primary px-6 py-10 text-primary-foreground sm:flex-row sm:items-center sm:justify-between sm:px-10">
             <div>
               <h2 className="text-2xl font-bold sm:text-3xl">
                 まずは手取りの計算から
               </h2>
               <p className="mt-2 opacity-85">
-                登録不要・無料で使えます。手取り＆税金シミュレーターから試してみてください。
+                {"登録不要・無料で使えます。"}
+                <span className="whitespace-nowrap">
+                  手取り＆税金シミュレーター
+                </span>
+                {"から試してみてください。"}
               </p>
             </div>
             {featured && (
@@ -397,7 +413,7 @@ export default function Home() {
 }
 
 /** セクション見出し（左揃え・明朝・朱の短い罫） */
-function SectionHeading({ title, lead }: { title: string; lead?: string }) {
+function SectionHeading({ title, lead }: { title: string; lead?: ReactNode }) {
   return (
     <div className="max-w-2xl">
       <span className="block h-0.5 w-8 bg-highlight" aria-hidden />
