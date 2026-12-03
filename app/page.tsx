@@ -147,7 +147,7 @@ export default function Home() {
           </div>
 
           {/* 明細の例 */}
-          <figure className="rounded-md border bg-card p-5 sm:p-7">
+          <figure className="w-full max-w-xl rounded-xl border bg-card p-5 sm:p-7 lg:max-w-none">
             <figcaption className="flex items-baseline justify-between gap-3 border-b pb-3">
               <span className="font-heading text-lg font-semibold">
                 手取りの明細
@@ -191,7 +191,7 @@ export default function Home() {
         {/* 数字で見るまねでん */}
         <div className="border-t bg-muted">
           <Container>
-            <dl className="grid grid-cols-2 divide-border py-6 sm:grid-cols-4 sm:divide-x">
+            <dl className="grid grid-cols-2 gap-y-2 divide-border py-6 lg:grid-cols-4 lg:divide-x">
               {[
                 { value: `${tools.length}`, unit: "種類", label: "計算ツール" },
                 {
@@ -202,13 +202,13 @@ export default function Home() {
                 { value: "0", unit: "円", label: "利用料" },
                 { value: "0", unit: "件", label: "送信される入力データ" },
               ].map((item) => (
-                <div key={item.label} className="px-2 py-2 sm:px-6">
-                  <dt className="text-xs text-muted-foreground sm:text-sm">
+                <div key={item.label} className="py-2 lg:px-6 lg:first:pl-0">
+                  <dt className="text-xs whitespace-nowrap text-muted-foreground sm:text-sm">
                     {item.label}
                   </dt>
-                  <dd className="mt-1 font-heading text-2xl font-bold tabular-nums">
+                  <dd className="mt-1 text-2xl font-bold">
                     {item.value}
-                    <span className="ml-0.5 font-sans text-sm font-medium">
+                    <span className="ml-0.5 text-sm font-medium">
                       {item.unit}
                     </span>
                   </dd>
@@ -261,7 +261,7 @@ export default function Home() {
             title="お金のガイド"
             lead="税金・節税・資産形成のポイントを、まねでんの計算ツールで数字を確かめながら学べる解説記事です。"
           />
-          <ul className="mt-10 grid gap-px overflow-hidden rounded-md border bg-border sm:grid-cols-3">
+          <ul className="mt-10 grid gap-px overflow-hidden rounded-xl border bg-border lg:grid-cols-3">
             {guides.map((g) => (
               <li key={g.slug} className="bg-card">
                 <Link
@@ -292,12 +292,12 @@ export default function Home() {
             title="企業の平均年収を調べる"
             lead={`上場企業${companies.length.toLocaleString("ja-JP")}社の平均年収を、有価証券報告書のデータから掲載しています。気になる企業の手取り額も、その場で計算できます。`}
           />
-          <ol className="mt-10 border-t">
+          <ol className="mt-10 max-w-3xl border-t">
             {topCompanies.map((company, index) => (
               <li key={company.slug} className="border-b">
                 <Link
                   href={`/companies/${company.slug}`}
-                  className="group grid min-h-11 grid-cols-[2rem_1fr_auto] items-center gap-3 rounded-sm py-3 focus-ring sm:grid-cols-[2.5rem_1fr_12rem_auto]"
+                  className="group grid min-h-11 grid-cols-[2rem_1fr_auto] items-center gap-3 rounded-sm py-3 focus-ring sm:grid-cols-[2.5rem_1fr_10rem_7rem]"
                 >
                   <span className="font-heading text-lg text-muted-foreground tabular-nums">
                     {index + 1}
