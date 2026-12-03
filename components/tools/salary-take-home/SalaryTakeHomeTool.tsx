@@ -74,17 +74,21 @@ export function SalaryTakeHomeTool() {
                 <span className="text-sm text-muted-foreground">
                   年間手取り（概算）
                 </span>
-                <a
-                  href="#salary-result"
-                  className="rounded-sm text-base font-bold text-primary tabular-nums focus-ring hover:underline"
-                >
-                  {state === "ok"
-                    ? formatYen(result.netIncome)
-                    : state === "empty"
-                      ? "年収を入力"
+                {state === "empty" ? (
+                  <span className="text-sm text-muted-foreground">
+                    年収を入れると表示
+                  </span>
+                ) : (
+                  <a
+                    href="#salary-result"
+                    className="rounded-sm text-base font-bold text-primary tabular-nums focus-ring hover:underline"
+                  >
+                    {state === "ok"
+                      ? formatYen(result.netIncome)
                       : "計算できません"}
-                  <span className="sr-only">（結果の明細へ移動）</span>
-                </a>
+                    <span className="sr-only">（結果の明細へ移動）</span>
+                  </a>
+                )}
               </div>
             }
           />
