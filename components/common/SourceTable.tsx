@@ -71,7 +71,7 @@ export function SourceTable({
       </caption>
       <thead>
         <tr className="border-b border-input text-left text-xs text-muted-foreground">
-          <th scope="col" className="w-[34%] py-2 pr-3 font-medium sm:w-[26%]">
+          <th scope="col" className="w-[38%] py-2 pr-3 font-medium sm:w-[26%]">
             項目
           </th>
           <th scope="col" className="py-2 pr-3 font-medium">
@@ -113,13 +113,13 @@ export function SourceTable({
               >
                 {row.item}
               </th>
-              <td className="py-2 pr-3 [overflow-wrap:anywhere] [word-break:auto-phrase]">
+              <td className="py-2 pr-3 [text-wrap:pretty] [overflow-wrap:anywhere] [word-break:auto-phrase]">
                 <SourceLink row={row} />
                 <span className="mt-0.5 block text-xs text-muted-foreground sm:hidden">
                   {row.publisher}（{row.period}）
                 </span>
               </td>
-              <td className="hidden py-2 pr-3 text-muted-foreground sm:table-cell">
+              <td className="hidden py-2 pr-3 [word-break:auto-phrase] text-muted-foreground sm:table-cell">
                 {row.publisher}
               </td>
               <td className="hidden py-2 whitespace-nowrap text-muted-foreground sm:table-cell">

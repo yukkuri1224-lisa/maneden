@@ -395,7 +395,7 @@ export default async function TakeHomeLevelPage({
             <tr className="border-b">
               <th
                 scope="row"
-                className="px-4 py-3 text-left font-medium text-muted-foreground"
+                className="px-4 py-3 text-left font-medium [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground"
               >
                 所得税（復興特別所得税含む）
               </th>

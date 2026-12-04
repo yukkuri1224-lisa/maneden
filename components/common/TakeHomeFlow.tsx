@@ -103,7 +103,12 @@ function BreakAtCommas({ text }: { text: string }) {
   const parts = text.split(",");
   return parts.map((part, i) => (
     <Fragment key={i}>
-      {part}
+      {i === parts.length - 1 ? (
+        // 最後の桁の組と「円」は離さない
+        <span className="whitespace-nowrap">{part}</span>
+      ) : (
+        part
+      )}
       {i < parts.length - 1 && (
         <>
           ,<wbr />
