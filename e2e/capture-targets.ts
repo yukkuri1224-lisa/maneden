@@ -91,7 +91,8 @@ export const CAPTURE_TARGETS: CaptureTarget[] = [
     path: "/take-home/500",
     // 375 幅で約 9 画面（FAQ と出典表まで）。切れたら増やす
     maxSegments: 10,
-    states: [{ name: "default" }, { name: "dark", dark: true, segments: 2 }],
+    // dark も出典表（ページの最後）まで撮る。帯の区切り線と出典表のリンク色をダークで確かめるため
+    states: [{ name: "default" }, { name: "dark", dark: true }],
   },
   {
     // 範囲の下端: 所得税が 0.9% と最も細い帯になる
