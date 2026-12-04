@@ -34,6 +34,9 @@ function SourceLink({ row }: { row: SourceRow }) {
       </>
     );
   }
+  // 資料名の最後の 1 文字とアイコンを離さない（アイコンだけが次の行に落ちないように）
+  const chars = Array.from(row.title ?? row.href);
+  const last = chars.pop() ?? "";
   return (
     <a
       href={row.href}
@@ -41,11 +44,14 @@ function SourceLink({ row }: { row: SourceRow }) {
       rel="noopener noreferrer"
       className="rounded-sm text-primary underline underline-offset-2 focus-ring"
     >
-      {row.title ?? row.href}
-      <ExternalLink
-        className="ml-0.5 inline size-3.5 align-[-0.125em]"
-        aria-hidden="true"
-      />
+      {chars.join("")}
+      <span className="whitespace-nowrap">
+        {last}
+        <ExternalLink
+          className="ml-0.5 inline size-3.5 align-[-0.125em]"
+          aria-hidden="true"
+        />
+      </span>
       <span className="sr-only">（新しいタブで開きます）</span>
     </a>
   );
