@@ -397,7 +397,11 @@ export default async function TakeHomeLevelPage({
                 scope="row"
                 className="px-4 py-3 text-left font-medium [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground"
               >
-                所得税（復興特別所得税含む）
+                所得税
+                <wbr />
+                （復興特別
+                <wbr />
+                所得税含む）
               </th>
               <td className="px-4 py-3 text-right text-muted-foreground tabular-nums">
                 −{yen(r.incomeTax)}
