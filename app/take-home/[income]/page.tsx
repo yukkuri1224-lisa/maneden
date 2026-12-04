@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
-import { BreakdownBar } from "@/components/common/BreakdownBar";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { Container } from "@/components/common/Container";
+import { TakeHomeFlow } from "@/components/common/TakeHomeFlow";
 import { TaxYearNote } from "@/components/common/ToolMeta";
 import { JsonLd } from "@/components/common/JsonLd";
 import { buttonVariants } from "@/components/ui/button";
@@ -189,17 +189,17 @@ export default async function TakeHomeLevelPage({
         が差し引かれます（東京都・独身・扶養なし・協会けんぽ令和8年度の概算）。
       </p>
 
-      {/* 結論 */}
-      <div className="mt-6 rounded-md border bg-card p-6 text-center sm:p-8">
-        <p className="text-sm text-muted-foreground">年間の手取り（目安）</p>
-        <p className="mt-1 text-4xl font-bold text-primary tabular-nums sm:text-5xl">
-          約{formatManYen(r.netIncome, 0)}
-        </p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          月あたり約{formatManYen(monthly, 1)}／手取り率 約
-          {r.netIncomeRate.toFixed(1)}%
-        </p>
-      </div>
+      <TakeHomeFlow
+        caption={`年収${level.man}万円の額面から手取りまで`}
+        gross={level.income}
+        socialInsurance={r.socialInsurance}
+        incomeTax={r.incomeTax}
+        residentTax={r.residentTax}
+        netIncome={r.netIncome}
+        netIncomeRate={r.netIncomeRate}
+        monthlyNet={monthly}
+        className="mt-6"
+      />
 
       {/* 内訳表 */}
       <h2 className="mt-10 text-lg font-bold">
@@ -262,31 +262,6 @@ export default async function TakeHomeLevelPage({
             </tr>
           </tbody>
         </table>
-      </div>
-
-      {/* 額面に占める内訳を色分けバーで可視化 */}
-      <div className="mt-4 rounded-md border p-4">
-        <BreakdownBar
-          formatValue={(v) => formatManYen(v, 0)}
-          segments={[
-            {
-              label: "手取り",
-              value: r.netIncome,
-              colorClass: "bg-chart-1",
-            },
-            {
-              label: "社会保険料",
-              value: r.socialInsurance,
-              colorClass: "bg-chart-2",
-            },
-            { label: "所得税", value: r.incomeTax, colorClass: "bg-chart-4" },
-            {
-              label: "住民税",
-              value: r.residentTax,
-              colorClass: "bg-chart-3",
-            },
-          ]}
-        />
       </div>
 
       {/* 数字で見る（ページ固有のユニークデータ） */}
