@@ -205,7 +205,7 @@ export default async function TakeHomeLevelPage({
       <h2 className="mt-10 text-lg font-bold">
         年収{level.man}万円の手取りの内訳
       </h2>
-      <div className="mt-3 overflow-x-auto rounded-md border">
+      <div className="mt-3 overflow-x-auto rounded-xl border">
         <table className="w-full border-collapse text-sm">
           <tbody>
             <tr className="border-b">
@@ -225,6 +225,39 @@ export default async function TakeHomeLevelPage({
               </th>
               <td className="px-4 py-3 text-right text-muted-foreground tabular-nums">
                 −{yen(r.socialInsurance)}
+              </td>
+            </tr>
+            <tr className="border-b">
+              <th
+                scope="row"
+                className="py-2 pr-4 pl-8 text-left text-sm font-normal text-muted-foreground"
+              >
+                健康保険（子ども・子育て支援金を含む）
+              </th>
+              <td className="px-4 py-2 text-right text-sm text-muted-foreground tabular-nums">
+                −{yen(r.healthInsurance)}
+              </td>
+            </tr>
+            <tr className="border-b">
+              <th
+                scope="row"
+                className="py-2 pr-4 pl-8 text-left text-sm font-normal text-muted-foreground"
+              >
+                厚生年金
+              </th>
+              <td className="px-4 py-2 text-right text-sm text-muted-foreground tabular-nums">
+                −{yen(r.pensionInsurance)}
+              </td>
+            </tr>
+            <tr className="border-b">
+              <th
+                scope="row"
+                className="py-2 pr-4 pl-8 text-left text-sm font-normal text-muted-foreground"
+              >
+                雇用保険
+              </th>
+              <td className="px-4 py-2 text-right text-sm text-muted-foreground tabular-nums">
+                −{yen(r.employmentInsurance)}
               </td>
             </tr>
             <tr className="border-b">
@@ -269,7 +302,7 @@ export default async function TakeHomeLevelPage({
         数字で見る年収{level.man}万円
       </h3>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-md border p-4">
+        <div className="rounded-xl border p-4">
           <p className="text-xs text-muted-foreground">手取り率</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">
             {r.netIncomeRate.toFixed(1)}%
@@ -285,7 +318,7 @@ export default async function TakeHomeLevelPage({
             </p>
           )}
         </div>
-        <div className="rounded-md border p-4">
+        <div className="rounded-xl border p-4">
           <p className="text-xs text-muted-foreground">所得税の限界税率</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">
             {Math.round(marginalRate * 100)}%
@@ -294,7 +327,7 @@ export default async function TakeHomeLevelPage({
             課税所得が属する税率帯
           </p>
         </div>
-        <div className="rounded-md border p-4">
+        <div className="rounded-xl border p-4">
           <p className="text-xs text-muted-foreground">月あたりの手取り</p>
           <p className="mt-1 text-lg font-semibold tabular-nums">
             約{formatManYen(monthly, 1)}
