@@ -336,7 +336,7 @@ export default async function TakeHomeLevelPage({
       <h2 className="mt-10 text-lg font-bold">
         年収{level.man}万円の手取りの内訳
       </h2>
-      <div className="mt-3 overflow-x-auto rounded-xl border">
+      <div className="mt-3 max-w-2xl overflow-x-auto rounded-xl border">
         <table className="w-full border-collapse text-sm">
           <tbody>
             <tr className="border-b">
@@ -418,7 +418,7 @@ export default async function TakeHomeLevelPage({
                 手取り
               </th>
               <td className="px-4 py-3 text-right font-bold tabular-nums">
-                約{yen(r.netIncome)}
+                {yen(r.netIncome)}
                 <span className="ml-1 text-xs font-normal text-muted-foreground">
                   （月あたり約{formatManYen(monthly, 1)}）
                 </span>
