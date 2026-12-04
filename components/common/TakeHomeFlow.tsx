@@ -76,6 +76,18 @@ function FlowStrip({
           className={fillClass}
         />
       )}
+      {/* 控除の行: 残りの帯との境目に 1px の区切り線（ライトで帯どうしのコントラストが低いため） */}
+      {remaining != null && segW > 0 && segX > 0 && (
+        <line
+          x1={segX}
+          y1={0}
+          x2={segX}
+          y2={height}
+          className="stroke-foreground"
+          strokeWidth={1}
+          vectorEffect="non-scaling-stroke"
+        />
+      )}
     </svg>
   );
 }
