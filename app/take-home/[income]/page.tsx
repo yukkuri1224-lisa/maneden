@@ -8,9 +8,15 @@ import { Container } from "@/components/common/Container";
 import { TakeHomeFlow } from "@/components/common/TakeHomeFlow";
 import { TaxYearNote } from "@/components/common/ToolMeta";
 import { JsonLd } from "@/components/common/JsonLd";
+import { SourceTable, type SourceGroup } from "@/components/common/SourceTable";
 import { buttonVariants } from "@/components/ui/button";
 import { calculateSalaryTakeHome } from "@/lib/calculators/salary-take-home";
 import { TAX_TABLES, TAX_YEAR } from "@/lib/constants/tax-tables";
+import {
+  CURRENT_INCOME_TAX_YEAR,
+  CURRENT_RESIDENT_TAX_FISCAL_YEAR,
+  toReiwa,
+} from "@/lib/constants/tax-years";
 import { formatManYen } from "@/lib/format";
 import {
   adjacentLevels,
@@ -32,6 +38,131 @@ export function generateStaticParams() {
 const PUBLISHED = "2026-08-13T00:00:00+09:00";
 /** 令和8年度税制改正（基礎控除・給与所得控除の引き上げ）を計算に反映した日 */
 const MODIFIED = "2026-11-27T00:00:00+09:00";
+
+const INCOME_TAX_PERIOD = `令和${toReiwa(CURRENT_INCOME_TAX_YEAR)}年分`;
+const RESIDENT_TAX_PERIOD = `令和${toReiwa(CURRENT_RESIDENT_TAX_FISCAL_YEAR)}年度分`;
+
+/** 「計算の前提と出典」の表。区分は流れ図の行と同じ順。値（数値）は書かない */
+const TAKE_HOME_SOURCE_GROUPS: SourceGroup[] = [
+  {
+    label: "社会保険料",
+    rows: [
+      {
+        item: "健康保険料率（東京都）・子ども・子育て支援金",
+        title: "令和8年度 都道府県別 健康保険・介護保険料率",
+        href: "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html",
+        publisher: "全国健康保険協会（協会けんぽ）",
+        period: "令和8年度",
+      },
+      {
+        item: "標準報酬月額の等級表",
+        title: "令和8年度 保険料額表（東京都・PDF）",
+        href: "https://www.kyoukaikenpo.or.jp/assets/R8_13tokyo.pdf",
+        publisher: "全国健康保険協会（協会けんぽ）",
+        period: "令和8年度",
+      },
+      {
+        item: "厚生年金保険料率",
+        title: "厚生年金保険料率",
+        href: "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.html",
+        publisher: "日本年金機構",
+        period: "平成29年9月分以降",
+      },
+      {
+        item: "厚生年金の標準報酬月額（上限・下限）",
+        title: "厚生年金保険料額表",
+        href: "https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html",
+        publisher: "日本年金機構",
+        period: "令和8年度",
+      },
+      {
+        item: "雇用保険料率（一般の事業・本人負担）",
+        title: "令和8年度 雇用保険料率（PDF）",
+        href: "https://www.mhlw.go.jp/content/001692566.pdf",
+        publisher: "厚生労働省",
+        period: "令和8年度",
+      },
+    ],
+  },
+  {
+    label: "所得税",
+    rows: [
+      {
+        item: "給与所得控除",
+        title: "No.1410 給与所得控除",
+        href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+        publisher: "国税庁",
+        period: INCOME_TAX_PERIOD,
+      },
+      {
+        item: "給与所得控除後の給与等の金額の表",
+        title: `${INCOME_TAX_PERIOD} 年末調整のしかた`,
+        href: "https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm",
+        publisher: "国税庁",
+        period: INCOME_TAX_PERIOD,
+      },
+      {
+        item: "社会保険料控除",
+        title: "No.1130 社会保険料控除",
+        href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",
+        publisher: "国税庁",
+        period: INCOME_TAX_PERIOD,
+      },
+      {
+        item: "基礎控除",
+        title: "No.1199 基礎控除",
+        href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+        publisher: "国税庁",
+        period: INCOME_TAX_PERIOD,
+      },
+      {
+        item: "所得税の税率",
+        title: "No.2260 所得税の税率",
+        href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+        publisher: "国税庁",
+        period: "平成27年分以降",
+      },
+      {
+        item: "復興特別所得税",
+        title: "個人の方に係る復興特別所得税のあらまし",
+        href: "https://www.nta.go.jp/publication/pamph/shotoku/fukko_tokubetsu/index.htm",
+        publisher: "国税庁",
+        period: "令和19年分まで",
+      },
+    ],
+  },
+  {
+    label: "住民税",
+    rows: [
+      {
+        item: "住民税（所得割・均等割・住民税の基礎控除）",
+        title: "地方税制度｜個人住民税",
+        href: "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html",
+        publisher: "総務省",
+        period: RESIDENT_TAX_PERIOD,
+      },
+      {
+        item: "森林環境税",
+        title: "森林環境税及び森林環境譲与税",
+        href: "https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_18.html",
+        publisher: "総務省",
+        period: RESIDENT_TAX_PERIOD,
+      },
+    ],
+  },
+  {
+    label: "税制改正",
+    rows: [
+      {
+        item: "基礎控除・給与所得控除の引き上げ（令和8年度改正）",
+        title: "令和8年度税制改正の大綱の概要（PDF）",
+        href: "https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.pdf",
+        publisher: "財務省",
+        period: "令和8年度",
+      },
+    ],
+  },
+];
 
 export async function generateMetadata({
   params,
@@ -485,49 +616,28 @@ export default async function TakeHomeLevelPage({
 
         <section
           aria-label="計算の前提と出典"
-          className="rounded-md border bg-muted/30 p-4 text-xs leading-relaxed text-muted-foreground"
+          className="rounded-xl border bg-card p-4 sm:p-6"
         >
-          <p>
+          <p className="text-sm text-muted-foreground">
             本ページは{TAX_YEAR}
             年度の税制・東京都の協会けんぽ令和8年度料率をもとにした、独身・扶養なし・40歳未満の会社員の概算です。加入する健康保険・都道府県・各種控除により実額は異なります。
           </p>
-          <p className="mt-1">
-            <TaxYearNote kind="salary" />
-          </p>
-          <p className="mt-1">
-            計算根拠：
-            <a
-              href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              国税庁 No.1410 給与所得控除
-            </a>
-            ／
-            <a
-              href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              No.1199 基礎控除
-            </a>
-            ／
-            <a
-              href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline"
-            >
-              No.2260 所得税の税率
-            </a>
-            。詳しくは
-            <Link href="/disclaimer" className="underline">
-              免責事項
-            </Link>
-            をご確認ください。
-          </p>
+          <SourceTable className="mt-4" groups={TAKE_HOME_SOURCE_GROUPS} />
+          <div className="mt-4 flex flex-col gap-1 text-xs text-muted-foreground">
+            <p>
+              <TaxYearNote kind="salary" />
+            </p>
+            <p>
+              計算は概算です。詳しくは
+              <Link
+                href="/disclaimer"
+                className="rounded-sm underline focus-ring"
+              >
+                免責事項
+              </Link>
+              をご確認ください。
+            </p>
+          </div>
         </section>
       </div>
     </Container>
