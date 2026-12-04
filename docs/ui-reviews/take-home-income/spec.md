@@ -9,15 +9,16 @@
 - 入力: `app/take-home/[income]/page.tsx`（現状 527 行）、`components/common/BreakdownBar.tsx`、`lib/constants/{tax-years,tool-sources,insurance-rates}.ts`、
   `config/rates/reiwa8.json` の `_meta.sourceUrl`、`docs/ui-reviews/home/spec.md`（書式）、`docs/ui-reviews/tool-salary-take-home/cycle-2.md`（B-15）
 - 前の周回の記録: なし（このページは初回）
+- 改訂: 2026-12-04（C）。cycle-1 の指摘（B-1〜B-5・D-1〜D-3）と文字 200% の横あふれの修正を反映し、出典表の行・リンク数を実装に合わせた（D-3）
 
 ## 0. 範囲
 
 | ファイル                                   | 内容                                                                          | 理由                                                             |
 | ------------------------------------------ | ----------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `app/take-home/[income]/page.tsx`          | 本 PR の中心。2 章の S-1〜S-7                                                 | 対象ページ（25 本すべて同じテンプレート）                        |
+| `app/take-home/[income]/page.tsx`          | 本 PR の中心。2 章の S-1〜S-7。出典の section に `id="sources"`（B-5）        | 対象ページ（25 本すべて同じテンプレート）                        |
 | `components/common/TakeHomeFlow.tsx`（新） | お金の流れ図。サーバーコンポーネント（`"use client"` なし・フックなし）。3 章 | 図の描画をページから切り離し、ページ側は計算結果を渡すだけにする |
 | `components/common/SourceTable.tsx`（新）  | 出典表。サーバーコンポーネント。4 章                                          | 同じ形の表を `/furusato/[income]` などへ後で広げられるようにする |
-| `e2e/capture-targets.ts`                   | 撮影対象を 3 件追加（6 章の文面どおり）                                       | レビューサイクルの撮影に必要。年収の範囲の両端を含める           |
+| `e2e/capture-targets.ts`                   | 撮影対象を 3 件追加（6 章。dark も出典表まで撮る）                            | レビューサイクルの撮影に必要。年収の範囲の両端を含める           |
 
 触らないもの:
 
@@ -109,6 +110,10 @@
   - 表の外枠 `mt-3 overflow-x-auto rounded-md border`（208 行）→ `mt-3 overflow-x-auto rounded-xl border`
 
 - 理由: 図と表が同じ数字を並べるだけにならないよう、表を「明細書の詳細欄」にする。社会保険料が額面の約 1〜1.5 割を占め、どれが大きいか（厚生年金）が分かる。角丸は MASTER 5
+- cycle-1 で足したこと:
+  - 手取りの行の金額は `{yen(r.netIncome)}`（「約」を付けない。流れ図と同じ円単位の計算結果のため。続く「（月あたり約…）」の「約」は残す）（B-1）
+  - 表の外枠は `mt-3 max-w-2xl overflow-x-auto rounded-xl border`。768 / 1440 で流れ図と右端がそろう（B-2）
+  - 社会保険料の見出しとその内訳 3 行の `th`、「（月あたり…）」の span に `[word-break:auto-phrase] [overflow-wrap:anywhere]`。375 で語の途中で折れない（B-3）
 
 ### S-4 [Low] 不要になった import と変数
 
@@ -129,6 +134,7 @@
 
   ```tsx
   <section
+    id="sources"
     aria-label="計算の前提と出典"
     className="rounded-xl border bg-card p-4 sm:p-6"
   >
@@ -151,7 +157,7 @@
   </section>
   ```
 
-  - `aria-label` の文言は変えない。表の行と URL は 4 章。`TAKE_HOME_SOURCE_GROUPS` はページファイルの先頭（`PUBLISHED` の下）に定数で置く
+  - `aria-label` の文言は変えない。`id="sources"` は流れ図の注記からのページ内リンクの行き先（B-5。`html` の `scroll-pt-20` で固定ヘッダーに隠れない）。表の行と URL は 4 章。`TAKE_HOME_SOURCE_GROUPS` はページファイルの先頭（`PUBLISHED` の下）に定数で置く
   - 現在の「計算根拠：No.1410／No.1199／No.2260」の段落は消す。3 本の URL は表の行として残る（href は 1 字も変えない）
   - 前提の段落を 12px → 14px（`text-sm`）にする: 前提（東京都・独身・扶養なし・40 歳未満）は注記ではなく計算条件なので、MASTER 4 の「最小 12px は注記のみ」に従い本文の補足サイズにする
 
@@ -176,7 +182,8 @@
 ```
 ┌ figure（rounded-xl border bg-card p-4 sm:p-6、max-w-2xl）──────────────┐
 │ 年収500万円の額面から手取りまで                     ← figcaption       │
-│ 割合は額面年収に対する比率です。                    ← 12px 注記        │
+│ 割合は額面年収に対する比率です。薄い藍の帯は、…   ← 12px 注記        │
+│ 計算に使った料率・税率の出典はページの最後に…     （「出典」はリンク）│
 │                                                                         │
 │ 額面年収                                   5,000,000円                  │
 │ ████████████████████████████████████████████████████  12px 鼠（chart-5）│
@@ -192,6 +199,7 @@
 │ 月あたり約32.8万円                                                      │
 └─────────────────────────────────────────────────────────────────────────┘
   ░ = まだ残っているお金（chart-1 の 20%）  █ = その行で引かれる額  ▁ = 引き終わった部分（muted の地）
+  控除の 3 行は ░ と █ の境目に 1px の区切り線（foreground）を引く（3-3）
 ```
 
 色の対応は今の BreakdownBar と同じ（手取り chart-1 藍・社会保険料 chart-2 朱・所得税 chart-4 青緑・住民税 chart-3 黄土）。
@@ -206,7 +214,19 @@
   <figcaption>
     <span className="block text-sm font-medium text-foreground">{caption}</span>
     <span className="mt-1 block text-xs text-muted-foreground">
-      割合は額面年収に対する比率です。
+      割合は額面年収に対する比率です。薄い藍の帯は、その時点で残っているお金です。
+      {sourcesHref != null && (
+        <>
+          計算に使った料率・税率の
+          <a
+            href={sourcesHref}
+            className="rounded-sm text-primary underline underline-offset-2 focus-ring"
+          >
+            出典
+          </a>
+          はページの最後にあります。
+        </>
+      )}
     </span>
   </figcaption>
   <ol role="list" className="mt-4 flex flex-col gap-3">
@@ -216,6 +236,8 @@
 </figure>
 ```
 
+- 薄い藍の帯の意味は注記に書く（B-4。帯の色を覚えていなくても読める）
+- `sourcesHref`（省略可）を渡すと、注記に出典表へのページ内リンクを出す。このページは `sourcesHref="#sources"`（B-5）。省略すると文もリンクも出さない
 - `ol` を使う理由: 「額面 → 社会保険料 → 所得税 → 住民税 → 手取り」は計算の順序（社会保険料を引いてから課税所得を出す）。`list-style: none` で Safari が一覧の役割を落とすため `role="list"` を付ける
 - `dl` にしない理由: 帯の SVG を `dt` / `dd` の外に置けない（トップの S-2 と同じ問題）。`li` の中なら自由に置ける
 
@@ -250,8 +272,8 @@
     手取り
     <span className="ml-2 text-sm font-normal text-muted-foreground">{netIncomeRate.toFixed(1)}%</span>
   </span>
-  <span className="answer-underline col-span-2 text-right text-4xl font-bold whitespace-nowrap text-primary tabular-nums decoration-2! sm:col-span-1">
-    {formatYen(netIncome)}
+  <span className="answer-underline col-span-2 text-right text-4xl font-bold text-primary tabular-nums decoration-2! sm:col-span-1">
+    <BreakAtCommas text={formatYen(netIncome)} />  {/* 「10,<wbr>236,<wbr>804円」 */}
   </span>
   <FlowStrip className="col-span-2" … />
   <span className="col-span-2 text-sm text-muted-foreground">
@@ -263,6 +285,10 @@
 - 375 幅（`sm` 未満）は「手取り 78.8%」の行の下に金額を右寄せで 1 行に置く。sm 以上は同じ行
   - 根拠: 図の内幅は 375 − 32（Container）− 32（p-4）− 2（枠）= 309px。最長「10,236,804円」は 36px の Geist 700 で約 250px（数字 0.6em × 8 + コンマ 2 + 円 1em）。
     ラベル「手取り 78.8%」約 100px と同じ行には入らない
+- 金額は `whitespace-nowrap` にしない。桁区切りのコンマの後ろに `<wbr>` を置き、そこでだけ折れるようにする（`BreakAtCommas`）。
+  通常の文字サイズでは 3 幅とも 1 行のまま。375 幅でルートの文字サイズを 150〜200% にすると「10,236,」「804円」（200% の 1500 万は 3 行）のように桁区切りで折れ、
+  数字の途中や「円」の前では折れない。`whitespace-nowrap` のままだと 200% で 72px になり、図の内幅 245px からはみ出して /take-home/1500 の横スクロールが 30px 増えた（cycle-1 の D の未確認事項）。
+  塊を span で包むと二重下線に span の境目で切れ目が出るため、文字と `<wbr>` だけにする
 - 二重下線は `decoration-2!` を最初から全幅で付ける（手取りツール cycle-2 の B-15「375 で 1px のまま朱に見えない」を繰り返さない）
 - 「円」は小さくしない（MASTER 4: 48px 未満は同じ大きさ）
 - 「約」は付けない。円単位の計算結果であり、概算であることは figcaption の上のリードと出典欄で示している
@@ -284,6 +310,16 @@
   <rect x={0} y={0} width={x} height={h} className="fill-chart-1/20" />
   {/* 3. その行の額 */}
   <rect x={x} y={0} width={w} height={h} className={fillClass} />
+  {/* 4. 区切り線（控除の行だけ。幅 > 0 かつ x > 0 のとき） */}
+  <line
+    x1={x}
+    y1={0}
+    x2={x}
+    y2={h}
+    className="stroke-foreground"
+    strokeWidth={1}
+    vectorEffect="non-scaling-stroke"
+  />
 </svg>
 ```
 
@@ -301,6 +337,9 @@
 - 小さすぎる帯: `0 < 幅 < 8` のときは幅を 8 にし、**右端を固定**して x を左へずらす（`x = 元の x + 元の幅 − 8`）。375 幅で最低約 2.5px。
   今の 25 本では発動しない（最小 9）が、計算条件の将来の変更に備える。数字の文字は元の値のまま
 - 幅 0 の区分: 3 の長方形を描かない（行と「0円」「0.0%」の文字は残す）。`gross <= 0` のときはコンポーネントが `null` を返す（今の 25 本では起きない）
+- 区切り線（D-1）: 控除の 3 行は、残りの帯（chart-1/20）とその行の額の境目（3 の左端）に `stroke-foreground` の 1px の縦線を引く。
+  ライトでは住民税（chart-3）と残りの帯が 1.73:1 などと近く、境目が見分けにくかったため。`vector-effect: non-scaling-stroke` で `preserveAspectRatio="none"` でも 1px のまま。
+  額面・手取りの行には引かない
 - 角丸は付けない: `preserveAspectRatio="none"` で `rx` が横に伸びて歪むため。明細書の罫と同じ直角でよい
 - 帯は飾りではなく情報だが、同じ情報（金額と割合）が同じ `li` の文字にあるので、SVG は `aria-hidden`。色だけに頼らない（WCAG 1.4.1: 行の位置と文字ラベルで区別できる）
 - 動きは付けない（帯が伸びるアニメーションなし）。静的な紙面のまま
@@ -320,6 +359,7 @@
 | `highlight` の二重線                                  | 手取りの下線（装飾） | MASTER 3「朱は装飾線に」                                                                                           |
 | `border-input` on `card`                              | 手取りの上の合計線   | 3.64 / 3.65:1                                                                                                      |
 | 帯（chart-1〜5・muted・chart-1/20）                   | 比率の図             | 文字で同じ情報を示すため 1.4.11 の対象外。ダークでも各色は card と区別できる明度（chart は 0.62〜0.78、card 0.21） |
+| 区切り線 `stroke-foreground`                          | 控除の帯の境目       | ライトは濃い藍、ダークは明るい生成りの 1px。残りの帯・各控除の色のどちらとも明度が離れる（D-1。参考扱い）          |
 
 ---
 
@@ -391,11 +431,11 @@ export interface SourceGroup {
         >
           <th
             scope="row"
-            className="py-2 pr-3 text-left font-normal text-foreground"
+            className="py-2 pr-3 text-left font-normal [overflow-wrap:anywhere] [word-break:auto-phrase] text-foreground"
           >
             {row.item}
           </th>
-          <td className="py-2 pr-3">
+          <td className="py-2 pr-3 [overflow-wrap:anywhere] [word-break:auto-phrase]">
             {/* href あり: 外部リンク / なし: 下の「リンクなし」 */}
             <span className="mt-0.5 block text-xs text-muted-foreground sm:hidden">
               {row.publisher}（{row.period}）
@@ -426,52 +466,62 @@ export interface SourceGroup {
     rel="noopener noreferrer"
     className="rounded-sm text-primary underline underline-offset-2 focus-ring"
   >
-    {row.title}
-    <ExternalLink
-      className="ml-0.5 inline size-3.5 align-[-0.125em]"
-      aria-hidden="true"
-    />
+    {/* 資料名の最後の 1 文字の手前まで */}
+    <span className="whitespace-nowrap">
+      {/* 資料名の最後の 1 文字 */}
+      <ExternalLink
+        className="ml-0.5 inline size-3.5 align-[-0.125em]"
+        aria-hidden="true"
+      />
+    </span>
     <span className="sr-only">（新しいタブで開きます）</span>
   </a>
   ```
 
+  資料名の最後の 1 文字とアイコンを `whitespace-nowrap` の span で包み、アイコンだけが次の行に落ちないようにする（D-2）。文字の分割は `Array.from`（サロゲートペアを割らない）
+
   `ExternalLink` は lucide（ページで既に `lucide-react` を使用）。表の中の文中リンクなので 2.5.8 の対象外だが、行の高さは 14px × 1.6 + 上下 8px で約 38px ある
 
+- 項目と出典のセルは `[word-break:auto-phrase] [overflow-wrap:anywhere]`（B-3）。375 で文節の切れ目で折れる
 - リンクなし（`href` なし）: `<span className="text-muted-foreground">{row.title ?? "—"}</span>` の後に `<span className="sr-only">（出典リンクなし）</span>`。
-  資料名が決まっていない行は「—」だけを見せる。**4-4 の 3 行が埋まるまで、この PR はマージしない**（オーケストレーターの確認待ち）
+  部品としては残すが、このページの 14 行はすべてリンクあり（4-3）で、今は使われていない
 
 ### 4-3. 行（`TAKE_HOME_SOURCE_GROUPS`）と URL の見つかり具合
 
-URL はすべてリポジトリ内に既にあるものだけを使った（推測で作っていない）。「所在」はその URL が書かれている場所。
+14 行・外部リンク 14 本（社会保険料 5・所得税 6・住民税 2・税制改正 1）。すべてリンクあり。
+URL は推測で作っていない。9 本はリポジトリ内に既にあるもの（「所在」はその URL が書かれている場所）、5 本はリポジトリ外の一次資料で、cycle-1 の D が出どころを確認したもの（「所在」は「確認済み」）。
+初版で「リンクなし」だった 3 行（社会保険料控除・復興特別所得税・住民税）は、住民税を「住民税」「森林環境税」の 2 行に分けたうえで URL が入った。
+雇用保険料率は東京労働局のページから厚生労働省本省の PDF に替えた。
 年度の文字は定数から作る: `令和${toReiwa(CURRENT_INCOME_TAX_YEAR)}年分`（= 令和8年分）、`令和${toReiwa(CURRENT_RESIDENT_TAX_FISCAL_YEAR)}年度分`（= 令和9年度分）。
 `toReiwa` と 2 つの定数は `lib/constants/tax-years.ts` から import する（読むだけ）。社会保険の「令和8年度」は今のページの文面と同じく文字で書く。
 
 **社会保険料**
 
-| 項目                                         | 資料名（title）                             | URL（所在）                                                                                                                     | 公表機関                       | 適用年度          |
-| -------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ | ----------------- |
-| 健康保険料率（東京都）・子ども・子育て支援金 | 令和8年度 都道府県別 健康保険・介護保険料率 | `https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html`（tool-sources.ts・reiwa8.json）  | 全国健康保険協会（協会けんぽ） | 令和8年度         |
-| 標準報酬月額の等級表                         | 令和8年度 保険料額表（東京都・PDF）         | `https://www.kyoukaikenpo.or.jp/assets/R8_13tokyo.pdf`（reiwa8.json `standardMonthlyRemuneration._meta`）                       | 全国健康保険協会（協会けんぽ） | 令和8年度         |
-| 厚生年金保険料率                             | 厚生年金保険料率                            | `https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.html`（reiwa8.json `pensionInsurance._meta`）                | 日本年金機構                   | 平成29年9月分以降 |
-| 厚生年金の標準報酬月額（上限・下限）         | 厚生年金保険料額表                          | `https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html`（tool-sources.ts）                             | 日本年金機構                   | 令和8年度         |
-| 雇用保険料率（一般の事業・本人負担）         | 令和8年度 雇用保険料率                      | `https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html`（tool-sources.ts・reiwa8.json） | 東京労働局（ハローワーク立川） | 令和8年度         |
+| 項目                                         | 資料名（title）                             | URL（所在）                                                                                                                    | 公表機関                       | 適用年度          |
+| -------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ | ----------------- |
+| 健康保険料率（東京都）・子ども・子育て支援金 | 令和8年度 都道府県別 健康保険・介護保険料率 | `https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html`（tool-sources.ts・reiwa8.json） | 全国健康保険協会（協会けんぽ） | 令和8年度         |
+| 標準報酬月額の等級表                         | 令和8年度 保険料額表（東京都・PDF）         | `https://www.kyoukaikenpo.or.jp/assets/R8_13tokyo.pdf`（reiwa8.json `standardMonthlyRemuneration._meta`）                      | 全国健康保険協会（協会けんぽ） | 令和8年度         |
+| 厚生年金保険料率                             | 厚生年金保険料率                            | `https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/20140710.html`（reiwa8.json `pensionInsurance._meta`）               | 日本年金機構                   | 平成29年9月分以降 |
+| 厚生年金の標準報酬月額（上限・下限）         | 厚生年金保険料額表                          | `https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html`（tool-sources.ts）                            | 日本年金機構                   | 令和8年度         |
+| 雇用保険料率（一般の事業・本人負担）         | 令和8年度 雇用保険料率（PDF）               | `https://www.mhlw.go.jp/content/001692566.pdf`（確認済み）                                                                     | 厚生労働省                     | 令和8年度         |
 
 **所得税**
 
-| 項目                             | 資料名（title）            | URL（所在）                                                                                         | 公表機関 | 適用年度       |
-| -------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------- | -------- | -------------- |
-| 給与所得控除                     | No.1410 給与所得控除       | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm`（**現ページ**・tax-years.ts）    | 国税庁   | 令和8年分      |
-| 給与所得控除後の給与等の金額の表 | 令和8年分 年末調整のしかた | `https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm`（tax-years.ts・tool-sources.ts） | 国税庁   | 令和8年分      |
-| 社会保険料控除                   | —                          | **リンクなし**                                                                                      | 国税庁   | 令和8年分      |
-| 基礎控除                         | No.1199 基礎控除           | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm`（**現ページ**・tax-years.ts）    | 国税庁   | 令和8年分      |
-| 所得税の税率                     | No.2260 所得税の税率       | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm`（**現ページ**・tool-sources.ts） | 国税庁   | 平成27年分以降 |
-| 復興特別所得税                   | —                          | **リンクなし**                                                                                      | 国税庁   | 令和19年分まで |
+| 項目                             | 資料名（title）                        | URL（所在）                                                                                         | 公表機関 | 適用年度       |
+| -------------------------------- | -------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- | -------------- |
+| 給与所得控除                     | No.1410 給与所得控除                   | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm`（**現ページ**・tax-years.ts）    | 国税庁   | 令和8年分      |
+| 給与所得控除後の給与等の金額の表 | 令和8年分 年末調整のしかた             | `https://www.nta.go.jp/publication/pamph/gensen/nencho2026/01.htm`（tax-years.ts・tool-sources.ts） | 国税庁   | 令和8年分      |
+| 社会保険料控除                   | No.1130 社会保険料控除                 | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm`（確認済み）                      | 国税庁   | 令和8年分      |
+| 基礎控除                         | No.1199 基礎控除                       | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm`（**現ページ**・tax-years.ts）    | 国税庁   | 令和8年分      |
+| 所得税の税率                     | No.2260 所得税の税率                   | `https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm`（**現ページ**・tool-sources.ts） | 国税庁   | 平成27年分以降 |
+| 復興特別所得税                   | 個人の方に係る復興特別所得税のあらまし | `https://www.nta.go.jp/publication/pamph/shotoku/fukko_tokubetsu/index.htm`（確認済み）             | 国税庁   | 令和19年分まで |
 
 **住民税**
 
-| 項目                                                   | 資料名 | URL            | 公表機関 | 適用年度    |
-| ------------------------------------------------------ | ------ | -------------- | -------- | ----------- |
-| 住民税（所得割・均等割・森林環境税・住民税の基礎控除） | —      | **リンクなし** | 総務省   | 令和9年度分 |
+| 項目                                       | 資料名（title）              | URL（所在）                                                                                         | 公表機関 | 適用年度    |
+| ------------------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------- | -------- | ----------- |
+| 住民税（所得割・均等割・住民税の基礎控除） | 地方税制度｜個人住民税       | `https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_06.html`（確認済み） | 総務省   | 令和9年度分 |
+| 森林環境税                                 | 森林環境税及び森林環境譲与税 | `https://www.soumu.go.jp/main_sosiki/jichi_zeisei/czaisei/czaisei_seido/150790_18.html`（確認済み） | 総務省   | 令和9年度分 |
 
 **税制改正**
 
@@ -482,15 +532,11 @@ URL はすべてリポジトリ内に既にあるものだけを使った（推�
 年度の根拠: 所得税の税率「平成27年分以降」は `tax-tables.ts` の「2015年分以降・据え置き」、復興特別所得税「令和19年分まで」は同ファイルの「2037年まで」、
 厚生年金「平成29年9月分以降」は `reiwa8.json` の `pensionInsurance._meta.source`、子ども・子育て支援金は同 `childCareSupport._meta.note`（令和8年4月分〜。行の年度は「令和8年度」で包む）。
 
-### 4-4. リンクが見つからなかった行（オーケストレーターへ）
+### 4-4. 初版で「リンクなし」だった行（解決済み）
 
-| 行             | 探した場所                                                                               | 補足                                                                                     |
-| -------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| 社会保険料控除 | `lib/constants/*`・`config/rates/*`・`app/`・`components/`・`content/`・`docs/` の全 URL | 国税庁タックスアンサーの該当ページ候補。番号・URL はリポジトリにないため書いていない     |
-| 復興特別所得税 | 同上                                                                                     | No.2260 のページ内に注記がある可能性。確認できれば 2260 を 2 行で共有してよい            |
-| 住民税         | 同上（総務省はトップ `https://www.soumu.go.jp/` が免責事項にあるだけ）                   | 総務省の個人住民税のページ候補。東京都の標準税率（所得割 10%・均等割）を示す資料でもよい |
-
-あわせて確認してほしいこと: 雇用保険料率の URL は厚生労働省本省ではなく東京労働局（ハローワーク立川）のページ。表の公表機関はこの URL のとおり書いた。本省の資料に差し替える場合は `tool-sources.ts` と `reiwa8.json` も同時に直すのがよい（この PR の範囲外）。
+初版では社会保険料控除・復興特別所得税・住民税の 3 行に URL がなく、オーケストレーターの確認待ちにしていた。
+確認のうえ、4-3 の表のとおり 5 本（No.1130・復興特別所得税のあらまし・総務省 2 本・厚生労働省の雇用保険料率 PDF）を足し、リンクなしの行は 0 になった。
+`tool-sources.ts`・`reiwa8.json` の雇用保険料率の URL（東京労働局）は、この PR では変えていない（`lib/`・`config/` は範囲外。9 章）。
 
 ---
 
@@ -517,7 +563,8 @@ URL はすべてリポジトリ内に既にあるものだけを使った（推�
   path: "/take-home/500",
   // 375 幅で約 9 画面（FAQ と出典表まで）。切れたら増やす
   maxSegments: 10,
-  states: [{ name: "default" }, { name: "dark", dark: true, segments: 2 }],
+  // dark も出典表（ページの最後）まで撮る。帯の区切り線と出典表のリンク色をダークで確かめるため
+  states: [{ name: "default" }, { name: "dark", dark: true }],
 },
 {
   // 範囲の下端: 所得税が 0.9% と最も細い帯になる
@@ -541,6 +588,8 @@ URL はすべてリポジトリ内に既にあるものだけを使った（推�
 
 - ファーストビュー（812px）の中に、流れ図の上端・figcaption・「額面年収」の行と帯が入る（リードの文面は変えないため、図の全体は 1 スクロール目に続く）
 - 流れ図: 5 行のラベルと金額が各 1 行。金額の右端が 5 行で同じ線。1500 万の「10,236,804円」が 1 行で、枠からはみ出さない
+- ルートの文字サイズ 200%: 手取りの金額は桁区切りのコンマの後ろで折れ、図の枠からはみ出さない。/take-home/1500 の scrollWidth が origin/main（507）より増えない
+- 控除の 3 行の帯に、残りの帯との境目の 1px の区切り線が見える（ライト・ダーク）
 - 帯: 上から下へ、色の付いた部分が右から左へ階段状に並び、住民税の帯の左端と手取りの帯の右端が同じ x
 - 300 万の所得税の帯が見える（幅 2px 以上）
 - 手取りの金額の下に朱の二重線（2px）
@@ -550,6 +599,7 @@ URL はすべてリポジトリ内に既にあるものだけを使った（推�
 ### 768
 
 - 流れ図の幅 672px（`max-w-2xl`）で左端がリードと同じ線。図の全体がファーストビュー（1024px）に入る
+- 内訳表も `max-w-2xl` で、図と右端がそろう（1440 も同じ）
 - 手取りの行はラベルと金額が同じ行
 - 出典表は 4 列。適用年度が折れない
 
@@ -568,14 +618,17 @@ URL はすべてリポジトリ内に既にあるものだけを使った（推�
 ### キーボード（ライト・ダーク。3 幅のどれか 1 つでよい）
 
 - 流れ図にはフォーカスが止まらない（操作部品がないため。SVG も `focusable="false"`）
-- 出典表の外部リンク 10 本と免責事項のリンクに順に止まり、2px の藍の線が隙間 2px で見える（`focus-ring`）
-- 外部リンクはスクリーンリーダーで「（新しいタブで開きます）」、リンクなしの行は「（出典リンクなし）」と読まれる
+- 流れ図の注記の「出典」リンク（ページ内）に止まり、Enter で出典表へ移る。出典表の上端が固定ヘッダーに隠れない
+- 出典表の外部リンク 14 本と免責事項のリンクに順に止まり、2px の藍の線が隙間 2px で見える（`focus-ring`）
+- 外部リンクはスクリーンリーダーで「（新しいタブで開きます）」と読まれる（リンクなしの行は今はない）
+- 外部リンクのアイコンが、資料名の最後の文字から離れて 1 つだけ次の行に落ちない
 
 ### 共通
 
 - `pnpm test:a11y` の違反が基準（`e2e/a11y-baseline.json`）から増えない
 - `generateStaticParams` の 25 本すべてが `pnpm build` で生成される
-- h1・h2・h3 の文言と順序、`metadata`、JSON-LD 2 種、すべての内部 `href`、外部リンク 3 本（No.1410・No.1199・No.2260）の href が変わっていない（`git diff` で確認）
+- h1・h2・h3 の文言と順序、`metadata`、JSON-LD 2 種、すべての内部 `href`、外部リンク 3 本（No.1410・No.1199・No.2260）の href が変わっていない（`git diff` で確認）。
+  足したリンクはページ内の `#sources` 1 本と出典表の外部リンクだけ
 - `lib/`・`config/`・`app/globals.css`・`app/take-home/page.tsx`・`app/monthly/` に差分がない
 - `rg "BreakdownBar" app/take-home` が 0 件、`rg "BreakdownBar" app` で他の 3 ページは残っている
 
@@ -597,6 +650,5 @@ URL はすべてリポジトリ内に既にあるものだけを使った（推�
 
 ## 9. 後続 PR に送るもの
 
-- 4-4 の 3 行の URL（オーケストレーターが一次資料を確認して `TAKE_HOME_SOURCE_GROUPS` に足す。この PR のマージ条件）
-- 雇用保険料率の出典を本省の資料に差し替えるか（`tool-sources.ts`・`reiwa8.json` と同時に）
+- 雇用保険料率の出典を、`tool-sources.ts`・`guides.ts`（と `reiwa8.json` の `_meta`）でも厚生労働省本省の資料にそろえる（このページの出典表は本省の PDF に替え済み）
 - 合格後、MASTER 6 に「流れ図（階段状の帯）」「出典表」を部品として追記
