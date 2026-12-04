@@ -329,6 +329,7 @@ export default async function TakeHomeLevelPage({
         netIncome={r.netIncome}
         netIncomeRate={r.netIncomeRate}
         monthlyNet={monthly}
+        sourcesHref="#sources"
         className="mt-6"
       />
 
@@ -615,6 +616,7 @@ export default async function TakeHomeLevelPage({
         </nav>
 
         <section
+          id="sources"
           aria-label="計算の前提と出典"
           className="rounded-xl border bg-card p-4 sm:p-6"
         >

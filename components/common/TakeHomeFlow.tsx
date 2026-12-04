@@ -138,6 +138,7 @@ export function TakeHomeFlow({
   netIncome,
   netIncomeRate,
   monthlyNet,
+  sourcesHref,
   className,
 }: {
   caption: string;
@@ -150,6 +151,8 @@ export function TakeHomeFlow({
   netIncomeRate: number;
   /** 月あたりの手取り（賞与込みで12等分） */
   monthlyNet: number;
+  /** 出典表へのページ内リンク（例: "#sources"）。省略時は注記にリンクを出さない */
+  sourcesHref?: string;
   className?: string;
 }) {
   if (gross <= 0) return null;
@@ -177,6 +180,18 @@ export function TakeHomeFlow({
         </span>
         <span className="mt-1 block text-xs text-muted-foreground">
           割合は額面年収に対する比率です。薄い藍の帯は、その時点で残っているお金です。
+          {sourcesHref != null && (
+            <>
+              計算に使った料率・税率の
+              <a
+                href={sourcesHref}
+                className="rounded-sm text-primary underline underline-offset-2 focus-ring"
+              >
+                出典
+              </a>
+              はページの最後にあります。
+            </>
+          )}
         </span>
       </figcaption>
       <ol role="list" className="mt-4 flex flex-col gap-3">
