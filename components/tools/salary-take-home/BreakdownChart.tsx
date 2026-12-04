@@ -3,7 +3,7 @@
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from "recharts";
 
 import type { SalaryTakeHomeResult } from "@/lib/calculators/salary-take-home";
-import { formatYen } from "@/lib/format";
+import { formatPercent, formatYen } from "@/lib/format";
 
 const COLORS = {
   net: "var(--chart-1)",
@@ -14,8 +14,11 @@ const COLORS = {
 
 export default function BreakdownChart({
   result,
+  income,
 }: {
   result: SalaryTakeHomeResult;
+  /** 額面年収。凡例の「額面に占める割合」の表示に使う */
+  income: number;
 }) {
   const data = [
     { name: "手取り", value: Math.max(0, result.netIncome), color: COLORS.net },
@@ -25,10 +28,11 @@ export default function BreakdownChart({
   ].filter((d) => d.value > 0);
 
   return (
-    <div>
-      <div className="h-56">
+    <div className="grid gap-6 sm:grid-cols-[14rem_minmax(0,1fr)] sm:items-center sm:gap-8">
+      {/* 同じ数値は凡例と明細にあるので、図は読み上げ・Tab の対象から外す */}
+      <div className="h-56" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <PieChart>
+          <PieChart accessibilityLayer={false}>
             <Pie
               data={data}
               dataKey="value"
@@ -37,6 +41,7 @@ export default function BreakdownChart({
               outerRadius="92%"
               paddingAngle={2}
               stroke="none"
+              rootTabIndex={-1}
             >
               {data.map((d) => (
                 <Cell key={d.name} fill={d.color} />
@@ -44,24 +49,34 @@ export default function BreakdownChart({
             </Pie>
             <Tooltip
               formatter={(v) => formatYen(Number(v))}
-              contentStyle={{ borderRadius: 8, fontSize: 12 }}
+              contentStyle={{
+                borderRadius: "calc(var(--radius) * 0.8)",
+                fontSize: 12,
+                backgroundColor: "var(--popover)",
+                borderColor: "var(--border)",
+                color: "var(--popover-foreground)",
+              }}
+              itemStyle={{ color: "var(--popover-foreground)" }}
             />
           </PieChart>
         </ResponsiveContainer>
       </div>
-      <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 text-xs">
+      <ul className="flex flex-col gap-2 text-sm sm:max-w-xs">
         {data.map((d) => (
-          <li key={d.name} className="flex items-center justify-between gap-2">
+          <li
+            key={d.name}
+            className="flex items-baseline justify-between gap-3"
+          >
             <span className="flex items-center gap-1.5">
               <span
-                className="inline-block size-2.5 rounded-full"
+                className="inline-block size-2.5 shrink-0 rounded-full"
                 style={{ backgroundColor: d.color }}
                 aria-hidden
               />
               {d.name}
             </span>
             <span className="text-muted-foreground tabular-nums">
-              {formatYen(d.value)}
+              {formatPercent((d.value / income) * 100)}
             </span>
           </li>
         ))}
