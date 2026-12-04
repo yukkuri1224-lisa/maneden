@@ -103,11 +103,11 @@ export function SourceTable({
             >
               <th
                 scope="row"
-                className="py-2 pr-3 text-left font-normal text-foreground"
+                className="py-2 pr-3 text-left font-normal [overflow-wrap:anywhere] [word-break:auto-phrase] text-foreground"
               >
                 {row.item}
               </th>
-              <td className="py-2 pr-3">
+              <td className="py-2 pr-3 [overflow-wrap:anywhere] [word-break:auto-phrase]">
                 <SourceLink row={row} />
                 <span className="mt-0.5 block text-xs text-muted-foreground sm:hidden">
                   {row.publisher}（{row.period}）

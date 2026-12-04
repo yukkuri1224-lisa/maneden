@@ -350,7 +350,7 @@ export default async function TakeHomeLevelPage({
             <tr className="border-b">
               <th
                 scope="row"
-                className="px-4 py-3 text-left font-medium text-muted-foreground"
+                className="px-4 py-3 text-left font-medium [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground"
               >
                 社会保険料（健保・厚年・雇用）
               </th>
@@ -361,7 +361,7 @@ export default async function TakeHomeLevelPage({
             <tr className="border-b">
               <th
                 scope="row"
-                className="py-2 pr-4 pl-8 text-left text-sm font-normal text-muted-foreground"
+                className="py-2 pr-4 pl-8 text-left text-sm font-normal [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground"
               >
                 健康保険（子ども・子育て支援金を含む）
               </th>
@@ -372,7 +372,7 @@ export default async function TakeHomeLevelPage({
             <tr className="border-b">
               <th
                 scope="row"
-                className="py-2 pr-4 pl-8 text-left text-sm font-normal text-muted-foreground"
+                className="py-2 pr-4 pl-8 text-left text-sm font-normal [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground"
               >
                 厚生年金
               </th>
@@ -383,7 +383,7 @@ export default async function TakeHomeLevelPage({
             <tr className="border-b">
               <th
                 scope="row"
-                className="py-2 pr-4 pl-8 text-left text-sm font-normal text-muted-foreground"
+                className="py-2 pr-4 pl-8 text-left text-sm font-normal [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground"
               >
                 雇用保険
               </th>
@@ -419,7 +419,7 @@ export default async function TakeHomeLevelPage({
               </th>
               <td className="px-4 py-3 text-right font-bold tabular-nums">
                 {yen(r.netIncome)}
-                <span className="ml-1 text-xs font-normal text-muted-foreground">
+                <span className="ml-1 text-xs font-normal [overflow-wrap:anywhere] [word-break:auto-phrase] text-muted-foreground">
                   （月あたり約{formatManYen(monthly, 1)}）
                 </span>
               </td>
