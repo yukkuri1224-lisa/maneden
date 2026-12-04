@@ -85,4 +85,26 @@ export const CAPTURE_TARGETS: CaptureTarget[] = [
     maxSegments: 4,
     states: [{ name: "default" }, { name: "dark", dark: true, segments: 2 }],
   },
+  {
+    // 年収別の手取り（代表 500 万）。流れ図・内訳表・出典表をページの最後まで撮る
+    name: "take-home-income",
+    path: "/take-home/500",
+    // 375 幅で約 9 画面（FAQ と出典表まで）。切れたら増やす
+    maxSegments: 10,
+    states: [{ name: "default" }, { name: "dark", dark: true, segments: 2 }],
+  },
+  {
+    // 範囲の下端: 所得税が 0.9% と最も細い帯になる
+    name: "take-home-income-300",
+    path: "/take-home/300",
+    maxSegments: 2,
+    states: [{ name: "default" }],
+  },
+  {
+    // 範囲の上端: 手取りの数字が最長（10,236,804円）。375 で 1 行に入るか
+    name: "take-home-income-1500",
+    path: "/take-home/1500",
+    maxSegments: 2,
+    states: [{ name: "default" }, { name: "dark", dark: true }],
+  },
 ];
