@@ -176,7 +176,7 @@ export function TakeHomeFlow({
           {caption}
         </span>
         <span className="mt-1 block text-xs text-muted-foreground">
-          割合は額面年収に対する比率です。
+          割合は額面年収に対する比率です。薄い藍の帯は、その時点で残っているお金です。
         </span>
       </figcaption>
       <ol role="list" className="mt-4 flex flex-col gap-3">
