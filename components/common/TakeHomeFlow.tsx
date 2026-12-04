@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
 import { formatManYen, formatYen } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -90,6 +90,26 @@ function FlowStrip({
       )}
     </svg>
   );
+}
+
+/**
+ * 「10,236,804円」をコンマの後ろでだけ折り返せるようにする。
+ * 通常の文字サイズでは 1 行のまま。文字を 200% にした 375 幅などで枠に入らないときだけ、
+ * 「10,236,」「804円」のように桁区切りで折れ、数字の途中や「円」の前では折れない（横スクロールを出さない）。
+ * 塊ごとに span で包むと、二重下線（answer-underline）に span の境目で切れ目が出るため、文字と wbr だけにする。
+ */
+function BreakAtCommas({ text }: { text: string }) {
+  const parts = text.split(",");
+  return parts.map((part, i) => (
+    <Fragment key={i}>
+      {part}
+      {i < parts.length - 1 && (
+        <>
+          ,<wbr />
+        </>
+      )}
+    </Fragment>
+  ));
 }
 
 function FlowRow({
@@ -253,8 +273,8 @@ export function TakeHomeFlow({
               {netIncomeRate.toFixed(1)}%
             </span>
           </span>
-          <span className="answer-underline col-span-2 text-right text-4xl font-bold whitespace-nowrap text-primary tabular-nums decoration-2! sm:col-span-1">
-            {formatYen(netIncome)}
+          <span className="answer-underline col-span-2 text-right text-4xl font-bold text-primary tabular-nums decoration-2! sm:col-span-1">
+            <BreakAtCommas text={formatYen(netIncome)} />
           </span>
           <FlowStrip
             className="col-span-2"
