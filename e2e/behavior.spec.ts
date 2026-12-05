@@ -92,7 +92,8 @@ test.describe("会社員の手取り計算", () => {
     await page.goto("about:blank");
     await page.goto(shared);
     await expect(hero(page)).toHaveText(formatYen(expected.netIncome));
-    await expect(page.locator("#income")).toHaveValue("7000000");
+    // 入力欄は桁区切りで表示する（手取り計算ツールの改修 PR 13 以降）
+    await expect(page.locator("#income")).toHaveValue("7,000,000");
   });
 
   test("範囲外の値は上限・下限に丸められ、画面が壊れない", async ({ page }) => {
