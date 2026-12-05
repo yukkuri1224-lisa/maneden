@@ -2,8 +2,10 @@ import type { MetadataRoute } from "next";
 
 import { INDUSTRY_SLUGS, NO_HUB_INDUSTRIES } from "@/lib/companies/industries";
 import { guides } from "@/lib/guides";
+import { GIFT_LEVELS, RETIREMENT_LEVELS } from "@/lib/longtail/amount-levels";
 import { BONUS_LEVELS } from "@/lib/longtail/bonus-levels";
 import { INCOME_LEVELS } from "@/lib/longtail/levels";
+import { MONTHLY_LEVELS } from "@/lib/longtail/monthly-levels";
 import { siteConfig } from "@/lib/site-config";
 import { tools } from "@/lib/tools-registry";
 
@@ -24,6 +26,8 @@ const SITE_UPDATED = new Date("2026-08-13"); // トップ・ツール・法務�
 const DATA_UPDATED = new Date("2026-08-06"); // 企業年収データ（一覧・業種ハブ）
 const TRUST_UPDATED = new Date("2026-11-27"); // 編集方針・計算方法と検証
 const LONGTAIL_UPDATED = new Date("2026-08-13"); // 年収別ロングテール（手取り・ふるさと納税）
+const MONTHLY_UPDATED = new Date("2026-12-03"); // 月収別の手取り（/monthly/{月収}）
+const AMOUNT_UPDATED = new Date("2026-12-04"); // 金額別の贈与税・退職金（/gift-tax/{額}・/retirement-tax/{額}）
 const BONUS_UPDATED = new Date("2026-12-03"); // 額面別ボーナス手取り（/bonus/{額面}）
 
 type Entry = { path: string; priority: number; lastModified: Date };
@@ -80,6 +84,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
         lastModified: LONGTAIL_UPDATED,
       },
     ]),
+    { path: "/monthly", priority: 0.6, lastModified: MONTHLY_UPDATED },
+    ...MONTHLY_LEVELS.map((l) => ({
+      path: `/monthly/${l.slug}`,
+      priority: 0.6,
+      lastModified: MONTHLY_UPDATED,
+    })),
+    ...GIFT_LEVELS.map((l) => ({
+      path: `/gift-tax/${l.slug}`,
+      priority: 0.6,
+      lastModified: AMOUNT_UPDATED,
+    })),
+    ...RETIREMENT_LEVELS.map((l) => ({
+      path: `/retirement-tax/${l.slug}`,
+      priority: 0.6,
+      lastModified: AMOUNT_UPDATED,
+    })),
     ...BONUS_LEVELS.map((l) => ({
       path: `/bonus/${l.slug}`,
       priority: 0.6,

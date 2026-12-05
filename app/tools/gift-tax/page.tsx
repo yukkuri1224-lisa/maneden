@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { AdSlot } from "@/components/common/AdSlot";
@@ -12,6 +13,7 @@ import { WorkedExamples } from "@/components/common/WorkedExamples";
 import { GiftTaxTool } from "@/components/tools/gift-tax/GiftTaxTool";
 import { calculateGiftTax } from "@/lib/calculators/gift-tax";
 import { formatManYen } from "@/lib/format";
+import { GIFT_LEVELS } from "@/lib/longtail/amount-levels";
 import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
@@ -208,6 +210,22 @@ export default function GiftTaxPage() {
             ))}
           </dl>
         </section>
+
+        <nav id="amounts" aria-label="金額別の贈与税" className="scroll-mt-24">
+          <h2 className="text-xl font-bold">金額別の贈与税</h2>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {GIFT_LEVELS.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/gift-tax/${l.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-md border px-3 hover:bg-muted"
+                >
+                  贈与税{l.man}万円はいくら？
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <RelatedTools excludeId="gift-tax" />
 

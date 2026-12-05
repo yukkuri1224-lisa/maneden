@@ -56,6 +56,7 @@ UI UX Pro Max（`.claude/skills/ui-ux-pro-max`）の検索結果を出発点に�
 - 見出し（h1・h2・結果の見出し）: **Noto Serif JP** 600/700（`--font-heading`）。明朝で「書類」らしさを出す。
 - 本文・UI: **Zen Kaku Gothic New** 400/500/700（既存）。欧文・数字は Geist。
 - 数字: `body` に `font-variant-numeric: tabular-nums` を指定し、サイト全体で等幅。主要な結果の数字は Geist 700。
+- 48px 以上の結果の数字では「円」を数字の約 0.6 倍にする（`text-6xl` の数字に `text-4xl`、`text-4xl` に `text-2xl`）。それより小さい数字は同じ大きさのまま。
 - サイズ（モバイル → PC）: h1 28→44px / h2 22→30px / h3 17→19px / 本文 16px / 補足 14px / 最小 12px（注記のみ）。
   文字サイズは Tailwind 既定の段階（12/14/16/18/20/24/30/36/48/60px）だけを使う。12px 未満（`text-[10px]` など）は使わない。
 - 行間: 本文 1.8、見出し 1.35。Tailwind の各サイズの行間を `@theme` で上書きしている:
@@ -85,6 +86,9 @@ UI UX Pro Max（`.claude/skills/ui-ux-pro-max`）の検索結果を出発点に�
 - 計算結果: 「明細」パターン。項目名と金額を点線リーダーでつなぎ、最後の「手取り」行だけ朱の二重下線。
 - セレクト: 値ではなくラベルを表示する（Base UI `Select` に `items` を渡す）。
 - 入力欄・ラジオ・スイッチ: 枠は `border-input`（3:1 以上）。地は透明（ダークも同じ）。無効時は `bg-muted` + `opacity-50`。
+- 入力のエラー: 黙って値を置き換えない。欄の直下に `text-sm font-medium text-destructive` の文と lucide `CircleAlert`（16px、`aria-hidden`）。
+  欄に `aria-invalid` と `aria-describedby`（エラー文 → ヒントの順）。器は `aria-live="polite"` で常に置く。blur で初めて出し、直ったらすぐ消す。
+  文は「何が違うか → どう直すか → 計算に何を使っているか」の順（`components/common/SliderField.tsx`）。
 - タブ: 列は `bg-muted`、非アクティブの文字は `text-muted-foreground`、選択中は `bg-card` + `ring-1 ring-input`（影なし）。
 - フォーカス: `app/globals.css` の 3 つのユーティリティだけを使う。消さない。
   - `focus-ring`: 押せる部品。`outline: 2px solid var(--ring); outline-offset: 2px`（塗りボタンでも隙間を挟んで見える）

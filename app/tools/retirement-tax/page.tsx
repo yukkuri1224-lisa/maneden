@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 
 import { AdSlot } from "@/components/common/AdSlot";
@@ -12,6 +13,7 @@ import { WorkedExamples } from "@/components/common/WorkedExamples";
 import { RetirementTaxTool } from "@/components/tools/retirement-tax/RetirementTaxTool";
 import { calculateRetirementTax } from "@/lib/calculators/retirement-tax";
 import { formatManYen } from "@/lib/format";
+import { RETIREMENT_LEVELS } from "@/lib/longtail/amount-levels";
 import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
@@ -220,6 +222,26 @@ export default function RetirementTaxPage() {
             ))}
           </dl>
         </section>
+
+        <nav
+          id="amounts"
+          aria-label="金額別の退職金の税金と手取り"
+          className="scroll-mt-24"
+        >
+          <h2 className="text-xl font-bold">金額別の退職金の税金と手取り</h2>
+          <ul className="mt-4 flex flex-wrap gap-2 text-sm">
+            {RETIREMENT_LEVELS.map((l) => (
+              <li key={l.slug}>
+                <Link
+                  href={`/retirement-tax/${l.slug}`}
+                  className="inline-flex min-h-11 items-center rounded-md border px-3 hover:bg-muted"
+                >
+                  退職金{l.man}万円の税金
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <RelatedTools excludeId="retirement-tax" />
 

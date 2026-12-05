@@ -103,7 +103,11 @@ export default function TakeHomeHubPage() {
         <Link href="/tools/salary-take-home" className="text-primary underline">
           会社員の手取り計算ツール
         </Link>
-        で計算できます。
+        で計算できます。月収（額面）で調べる場合は
+        <Link href="/monthly" className="text-primary underline">
+          月収別の手取り早見表
+        </Link>
+        をご覧ください。
       </p>
     </Container>
   );
