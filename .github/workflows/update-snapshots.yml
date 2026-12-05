@@ -1,0 +1,92 @@
+# 見た目の回帰テストの期待画像を、CI と同じ環境で撮り直して PR のブランチにコミットする。
+# 使い方: 見た目を意図して変えた PR に `update-snapshots` ラベルを付ける。
+# 撮り直した画像は PR の Files changed で前後を見比べて確認し、問題なければマージする。
+# ラベルは実行後に自動で外れる。フォークからの PR では動かない（書き込み権限がないため）。
+name: 期待画像の更新
+
+on:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: update-snapshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    if: >-
+      github.event.label.name == 'update-snapshots' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SITE_URL: https://maneden.com
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      # CI と同じく「PR を main にマージした状態」で撮る（CI が比べる対象と同じもの）
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Playwright のブラウザ
+        run: pnpm exec playwright install --with-deps chromium
+      - name: CI と同じフォント
+        run: |
+          sudo apt-get install -y --no-install-recommends \
+            fonts-dejavu-core fonts-liberation fonts-liberation2 fonts-inter \
+            fonts-jetbrains-mono fonts-crosextra-caladea fonts-crosextra-carlito \
+            fonts-ipafont-gothic fonts-wqy-zenhei fonts-noto-color-emoji \
+            fonts-tlwg-loma-otf fonts-unifont fonts-freefont-ttf
+          sudo cp e2e/fontconfig/*.conf /etc/fonts/conf.d/
+          sudo fc-cache -f
+
+      - name: 期待画像を撮り直す
+        run: pnpm test:visual:update
+
+      - name: 変わった画像をコミット
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          # ブランチ名はシェルに直接埋め込まず、環境変数で渡す（スクリプト注入を防ぐ）
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          # 撮った画像を PR のブランチにコミットする
+          git clone --depth 1 --branch "$HEAD_REF" \
+            "https://x-access-token:${GH_TOKEN}@github.com/${GH_REPO}.git" ../head
+          rm -rf ../head/e2e/__screenshots__
+          cp -r e2e/__screenshots__ ../head/e2e/__screenshots__
+          cd ../head
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add e2e/__screenshots__
+          if git diff --cached --quiet; then
+            echo "期待画像に変化なし"
+          else
+            git commit -m "test(e2e): 期待画像を CI の環境で撮り直す"
+            git push
+            # GITHUB_TOKEN の push では CI が自動で走らないので、手動実行で同じコミットを検証する
+            gh workflow run ci.yml --ref "$HEAD_REF" \
+              || echo "CI を手動実行できなかった（ci.yml が main にない間は、次の push で CI が走る）"
+          fi
+
+      - name: ラベルを外す
+        if: ${{ always() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api -X DELETE "repos/${GITHUB_REPOSITORY}/issues/${PR_NUMBER}/labels/update-snapshots" || true

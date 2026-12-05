@@ -3,3 +3,9 @@
 onlyBuiltDependencies:
   - sharp
   - unrs-resolver
+
+# 推移的な依存の脆弱性を、修正版のパッチ更新に固定する（pnpm audit --prod の high を解消）。
+# next が内部で使う postcss@8.4.31 の依存。next 側が上げたら削除してよい。
+overrides:
+  nanoid@3: ^3.3.18
+  source-map-js: ^1.2.2

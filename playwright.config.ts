@@ -31,6 +31,11 @@ export default defineConfig({
     timezoneId: "Asia/Tokyo",
     // カウントアップ等の動きを止め、毎回同じ画面を撮る（useCountUp は reduce で即確定）
     reducedMotion: "reduce",
+    // 外部への通信をすべて止める（届かないプロキシを指定し、localhost だけ直接つなぐ）。
+    // layout.tsx は GA4 と AdSense を常に読み込むため、止めないとテストの表示が
+    // 本番の PV・広告表示として計測され、目標の PV が水増しされたり AdSense の
+    // 無効なトラフィックになったりする。外部の状態でテスト結果が揺れるのも防ぐ。
+    proxy: { server: "http://127.0.0.1:9", bypass: "localhost,127.0.0.1" },
   },
   projects: [
     {
