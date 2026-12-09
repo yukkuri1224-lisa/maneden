@@ -16,6 +16,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("mortgage")!;
 
@@ -222,7 +223,7 @@ export default function MortgagePage() {
 
         <ToolMeta
           toolId="mortgage"
-          updated="2026年8月7日"
+          updated={formatJaDate(tool.updatedISO)}
           basis="元利均等返済方式による概算です。金融機関ごとの端数処理・保証料・団体信用生命保険料等は含みません。契約前に金融機関の試算をご確認ください。"
         />
       </div>

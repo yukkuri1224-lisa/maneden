@@ -20,6 +20,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("bonus-take-home")!;
 
@@ -269,7 +270,7 @@ export default function BonusTakeHomePage() {
 
         <ToolMeta
           toolId="bonus-take-home"
-          updated="2026年11月27日"
+          updated={formatJaDate(tool.updatedISO)}
           taxBasis
           taxYearNote="salary"
           basis="社会保険料は協会けんぽ令和8年度の都道府県別の健康保険料率に、子ども・子育て支援金（0.23%）、40〜64歳は介護保険料（1.62%）を加えて計算した概算です。雇用保険は一般の事業の本人負担（0.5%）です。所得税は賞与による年間所得税の増加分をもとにした概算で、給与天引きの源泉徴収額とは多少異なります。2026年中に支給される賞与の源泉徴収は改正前の算出率表によるため、給与明細の金額とは異なり、差は年末調整で精算されます。"

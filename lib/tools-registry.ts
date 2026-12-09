@@ -44,6 +44,7 @@ export const tools: Tool[] = [
     icon: Calculator,
     status: "live",
     sitemapPriority: 1.0,
+    updatedISO: "2026-11-27",
   },
   {
     id: "furusato-tax",
@@ -56,6 +57,7 @@ export const tools: Tool[] = [
     icon: Gift,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-11-27",
   },
   {
     id: "salary-take-home",
@@ -68,6 +70,7 @@ export const tools: Tool[] = [
     icon: Wallet,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-11-27",
   },
   {
     id: "hourly-wage",
@@ -80,6 +83,7 @@ export const tools: Tool[] = [
     icon: Clock,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-08-12",
   },
   {
     id: "retirement-tax",
@@ -92,6 +96,7 @@ export const tools: Tool[] = [
     icon: PiggyBank,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-12-04",
   },
   {
     id: "bonus-take-home",
@@ -104,6 +109,7 @@ export const tools: Tool[] = [
     icon: Coins,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-12-03",
   },
   {
     id: "ideco",
@@ -116,6 +122,7 @@ export const tools: Tool[] = [
     icon: TrendingUp,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-11-27",
   },
   {
     id: "nisa",
@@ -128,6 +135,7 @@ export const tools: Tool[] = [
     icon: Sprout,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-08-12",
   },
   {
     id: "gift-tax",
@@ -140,6 +148,7 @@ export const tools: Tool[] = [
     icon: HeartHandshake,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-12-04",
   },
   {
     id: "inheritance-tax",
@@ -152,6 +161,7 @@ export const tools: Tool[] = [
     icon: Scale,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-08-12",
   },
   {
     id: "subsidy-finder",
@@ -164,6 +174,7 @@ export const tools: Tool[] = [
     icon: HandCoins,
     status: "live",
     sitemapPriority: 0.8,
+    updatedISO: "2026-08-12",
   },
   {
     id: "saas-metrics",
@@ -176,6 +187,7 @@ export const tools: Tool[] = [
     icon: LineChart,
     status: "live",
     sitemapPriority: 0.8,
+    updatedISO: "2026-08-12",
   },
   {
     id: "real-estate-yield",
@@ -188,6 +200,7 @@ export const tools: Tool[] = [
     icon: Building2,
     status: "live",
     sitemapPriority: 0.8,
+    updatedISO: "2026-08-12",
   },
   {
     id: "mortgage",
@@ -200,6 +213,7 @@ export const tools: Tool[] = [
     icon: Home,
     status: "live",
     sitemapPriority: 0.9,
+    updatedISO: "2026-08-12",
   },
 ];
 

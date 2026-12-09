@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArticlePage } from "@/components/common/ArticlePage";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 export const metadata: Metadata = pageMetadata({
   title: "プライバシーポリシー",
@@ -16,7 +17,7 @@ export default function PrivacyPolicyPage() {
     <ArticlePage
       title="プライバシーポリシー"
       href="/privacy-policy"
-      updated="2026年8月1日"
+      updated={formatJaDate(PAGE_UPDATED_ISO.privacyPolicy)}
     >
       <p>
         {siteConfig.name}

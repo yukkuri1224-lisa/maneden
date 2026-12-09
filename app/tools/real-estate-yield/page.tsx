@@ -13,6 +13,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("real-estate-yield")!;
 
@@ -168,7 +169,7 @@ export default function RealEstateYieldPage() {
         <RelatedTools excludeId="real-estate-yield" />
 
         <ToolMeta
-          updated="2026年8月6日"
+          updated={formatJaDate(tool.updatedISO)}
           basis="表面・実質利回りと減価償却の一般的な計算式に基づく概算です。税制や融資条件により実際の収支は変わります。"
         />
       </div>

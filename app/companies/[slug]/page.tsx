@@ -20,6 +20,7 @@ import { datasetJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 export function generateStaticParams() {
   return companies.map((company) => ({ slug: company.slug }));
@@ -553,7 +554,9 @@ export default async function CompanyPage({
           </Link>
           をご確認ください。
         </p>
-        <p className="mt-1">最終更新日: 2026年8月12日</p>
+        <p className="mt-1">
+          最終更新日: {formatJaDate(PAGE_UPDATED_ISO.companyData)}
+        </p>
       </section>
 
       {related.length > 0 && (

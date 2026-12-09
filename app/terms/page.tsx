@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArticlePage } from "@/components/common/ArticlePage";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 export const metadata: Metadata = pageMetadata({
   title: "利用規約",
@@ -13,7 +14,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <ArticlePage title="利用規約" href="/terms" updated="2026年8月1日">
+    <ArticlePage
+      title="利用規約"
+      href="/terms"
+      updated={formatJaDate(PAGE_UPDATED_ISO.terms)}
+    >
       <p>
         本規約は、{siteConfig.name}
         （以下「当サイト」）の利用条件を定めるものです。利用者は、本規約に同意のうえ当サイトを利用するものとします。

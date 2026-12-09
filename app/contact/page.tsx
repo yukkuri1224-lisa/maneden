@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ArticlePage } from "@/components/common/ArticlePage";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 export const metadata: Metadata = pageMetadata({
   title: "お問い合わせ",
@@ -13,7 +14,11 @@ export const metadata: Metadata = pageMetadata({
 
 export default function ContactPage() {
   return (
-    <ArticlePage title="お問い合わせ" href="/contact" updated="2026年8月1日">
+    <ArticlePage
+      title="お問い合わせ"
+      href="/contact"
+      updated={formatJaDate(PAGE_UPDATED_ISO.contact)}
+    >
       <p>
         {siteConfig.name}
         に関するご意見・ご要望・計算内容の誤りのご指摘などがありましたら、下記のメールアドレスまでお気軽にご連絡ください。

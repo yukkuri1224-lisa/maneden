@@ -22,6 +22,11 @@ import { articleJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import { pageMetadata } from "@/lib/seo/metadata";
+import {
+  formatJaDate,
+  PAGE_UPDATED_ISO,
+  toJstDateTime,
+} from "@/lib/seo/page-updates";
 
 export const dynamicParams = false;
 
@@ -31,7 +36,7 @@ export function generateStaticParams() {
 
 const PUBLISHED = "2026-08-13T00:00:00+09:00";
 /** 令和8年度税制改正（基礎控除・給与所得控除の引き上げ）を計算に反映した日 */
-const MODIFIED = "2026-11-27T00:00:00+09:00";
+const MODIFIED = toJstDateTime(PAGE_UPDATED_ISO.furusatoIncome);
 
 /** その年収（独身・扶養なし）でのふるさと納税上限額を、実社会保険料を用いて算出 */
 function furusatoLimitFor(income: number): number {
@@ -141,7 +146,7 @@ export default async function FurusatoLevelPage({
           令和{TAX_YEAR - 2018}年度（{TAX_YEAR}年）税制で計算
         </span>
         <span className="text-xs text-muted-foreground">
-          最終更新：2026年11月27日
+          最終更新：{formatJaDate(PAGE_UPDATED_ISO.furusatoIncome)}
         </span>
       </div>
       <h1 className="mt-2 text-2xl font-bold sm:text-3xl">

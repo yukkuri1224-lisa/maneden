@@ -19,6 +19,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("furusato-tax")!;
 
@@ -242,7 +243,7 @@ export default function FurusatoTaxPage() {
         <RelatedTools excludeId="furusato-tax" />
 
         <ToolMeta
-          updated="2026年11月27日"
+          updated={formatJaDate(tool.updatedISO)}
           taxBasis
           taxYearNote="salary"
           toolId="furusato-tax"

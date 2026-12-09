@@ -13,6 +13,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("saas-metrics")!;
 
@@ -158,7 +159,7 @@ export default function SaasMetricsPage() {
         <RelatedTools excludeId="saas-metrics" />
 
         <ToolMeta
-          updated="2026年8月6日"
+          updated={formatJaDate(tool.updatedISO)}
           basis="一般的な計算式（例: LTV＝ARPU÷解約率）に基づく試算です。事業の実態に合わせて指標を調整してください。"
         />
       </div>

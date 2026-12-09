@@ -28,4 +28,9 @@ export interface Tool {
   status: ToolStatus;
   /** sitemap の priority（0.0〜1.0） */
   sitemapPriority: number;
+  /**
+   * 最終更新日（ISO・日本時間）。ページの表示・sitemap の lastmod に使う。
+   * 本文・リンクに意味のある変更が本番に出た日だけ更新する（lib/seo/page-updates.ts 参照）。
+   */
+  updatedISO: string;
 }
