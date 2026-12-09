@@ -18,6 +18,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("retirement-tax")!;
 
@@ -247,7 +248,7 @@ export default function RetirementTaxPage() {
 
         <ToolMeta
           toolId="retirement-tax"
-          updated="2026年8月7日"
+          updated={formatJaDate(tool.updatedISO)}
           taxBasis
           basis="退職所得の分離課税による概算です。同一年に複数の退職金がある場合や、住民税の細かな調整は反映していません。"
         />

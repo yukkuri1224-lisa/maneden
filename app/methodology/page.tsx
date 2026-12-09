@@ -11,13 +11,14 @@ import { webPageJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 import { tools } from "@/lib/tools-registry";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 const title = "計算方法と検証";
 const description =
   "まねでんの計算ツールが使う税率・保険料率データの出典と取得日、計算結果を検証する方法（公式の保険料額表との照合・自動テスト）、計算の前提と限界をまとめています。";
 
-const UPDATED = "2026年11月27日";
-const UPDATED_ISO = "2026-11-27";
+const UPDATED_ISO = PAGE_UPDATED_ISO.methodology;
+const UPDATED = formatJaDate(UPDATED_ISO);
 
 export const metadata: Metadata = pageMetadata({
   title,

@@ -19,6 +19,11 @@ import { articleJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import {
+  formatJaDate,
+  PAGE_UPDATED_ISO,
+  toJstDateTime,
+} from "@/lib/seo/page-updates";
 
 export const dynamicParams = false;
 
@@ -27,7 +32,7 @@ export function generateStaticParams() {
 }
 
 const PUBLISHED = "2026-12-04T00:00:00+09:00";
-const MODIFIED = "2026-12-04T00:00:00+09:00";
+const MODIFIED = toJstDateTime(PAGE_UPDATED_ISO.amount);
 const BASIC = 1_100_000;
 
 const yen = (v: number) => `${Math.round(v).toLocaleString("ja-JP")}円`;
@@ -139,7 +144,8 @@ export default async function GiftTaxAmountPage({
       />
 
       <p className="mt-4 text-xs text-muted-foreground">
-        暦年課税・2026年の税率で計算・最終更新：2026年12月4日
+        暦年課税・2026年の税率で計算・最終更新：
+        {formatJaDate(PAGE_UPDATED_ISO.amount)}
       </p>
       <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
         贈与税{level.man}万円はいくら？

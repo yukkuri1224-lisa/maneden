@@ -16,6 +16,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("inheritance-tax")!;
 
@@ -231,7 +232,7 @@ export default function InheritanceTaxPage() {
 
         <ToolMeta
           toolId="inheritance-tax"
-          updated="2026年8月10日"
+          updated={formatJaDate(tool.updatedISO)}
           taxBasis
           basis="配偶者・子が相続人となる場合の概算です。父母・兄弟姉妹が相続人のケース、生命保険・退職金の非課税枠、2割加算、小規模宅地等の特例、財産の評価は考慮していません。実際の申告は税理士にご相談ください。"
         />

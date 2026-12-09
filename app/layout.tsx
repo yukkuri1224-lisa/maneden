@@ -65,7 +65,8 @@ export const metadata: Metadata = {
     title: defaultTitle,
     description: siteConfig.description,
   },
-  robots: { index: true, follow: true },
+  // robots はあえて指定しない（既定でインデックス可）。ここで index を指定すると、
+  // Next.js が 404 ページに出す noindex と矛盾する robots メタが 2 つ並んでしまうため。
   // Google AdSense のサイト確認用メタタグ（静的 head に出力され view-source で確認可能）
   other: { "google-adsense-account": "ca-pub-6626208471378682" },
   icons: {

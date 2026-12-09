@@ -22,6 +22,11 @@ import { articleJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import {
+  formatJaDate,
+  PAGE_UPDATED_ISO,
+  toJstDateTime,
+} from "@/lib/seo/page-updates";
 
 export const dynamicParams = false;
 
@@ -30,7 +35,7 @@ export function generateStaticParams() {
 }
 
 const PUBLISHED = "2026-12-03T00:00:00+09:00";
-const MODIFIED = "2026-12-03T00:00:00+09:00";
+const MODIFIED = toJstDateTime(PAGE_UPDATED_ISO.monthly);
 
 const yen = (v: number) => `${Math.round(v).toLocaleString("ja-JP")}円`;
 /** 1万円未満は円で、それ以上は万円（小数1桁）で表す（「0.0万円」を避ける） */
@@ -140,7 +145,8 @@ export default async function MonthlyLevelPage({
       />
 
       <p className="mt-4 text-xs text-muted-foreground">
-        令和8年度の料率・税制で計算・最終更新：2026年12月3日
+        令和8年度の料率・税制で計算・最終更新：
+        {formatJaDate(PAGE_UPDATED_ISO.monthly)}
       </p>
       <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
         月収{level.man}万円の手取りはいくら？

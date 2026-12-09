@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { INDUSTRY_SLUGS, NO_HUB_INDUSTRIES } from "@/lib/companies/industries";
+import { EDITORIAL_POLICY_UPDATED_ISO } from "@/lib/editorial";
 import { guides } from "@/lib/guides";
 import { GIFT_LEVELS, RETIREMENT_LEVELS } from "@/lib/longtail/amount-levels";
 import { BONUS_LEVELS } from "@/lib/longtail/bonus-levels";
 import { INCOME_LEVELS } from "@/lib/longtail/levels";
 import { MONTHLY_LEVELS } from "@/lib/longtail/monthly-levels";
+import { PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 import { siteConfig } from "@/lib/site-config";
 import { tools } from "@/lib/tools-registry";
 
@@ -19,37 +21,44 @@ import { tools } from "@/lib/tools-registry";
  * 引き続きクロール可能で、価値があると判断されたページは自然にインデックスされる。
  * 年収データはより内容の厚い業種ハブ（33枚）と一覧に集約して露出させる。
  *
- * lastModified はビルド時刻ではなく「実際の更新日」を使う（毎回のビルドで無意味に変動させない）。
- * データやコンテンツを更新したら、下記の日付定数を更新すること。
+ * lastModified はビルド時刻ではなく「本文・リンク・構造化データに意味のある変更が本番に出た日」を使う。
+ * 値はページに表示している最終更新日と同じ情報源から引く（ずれを防ぐため、ここに日付を直接書かない）。
+ * - ツール: lib/tools-registry.ts の updatedISO
+ * - ガイド: lib/guides.ts の updatedISO
+ * - それ以外: lib/seo/page-updates.ts の PAGE_UPDATED_ISO
+ * 内容を変えたページだけ、その情報源の日付を更新すること。
  */
-const SITE_UPDATED = new Date("2026-08-13"); // トップ・ツール・法務・サイトマップ構成など
-const DATA_UPDATED = new Date("2026-08-06"); // 企業年収データ（一覧・業種ハブ）
-const TRUST_UPDATED = new Date("2026-11-27"); // 編集方針・計算方法と検証
-const LONGTAIL_UPDATED = new Date("2026-08-13"); // 年収別ロングテール（手取り・ふるさと納税）
-const MONTHLY_UPDATED = new Date("2026-12-03"); // 月収別の手取り（/monthly/{月収}）
-const AMOUNT_UPDATED = new Date("2026-12-04"); // 金額別の贈与税・退職金（/gift-tax/{額}・/retirement-tax/{額}）
-const BONUS_UPDATED = new Date("2026-12-03"); // 額面別ボーナス手取り（/bonus/{額面}）
+const U = PAGE_UPDATED_ISO;
+const d = (iso: string) => new Date(iso);
 
 type Entry = { path: string; priority: number; lastModified: Date };
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: Entry[] = [
-    { path: "/", priority: 1.0, lastModified: SITE_UPDATED },
-    { path: "/tools", priority: 0.9, lastModified: SITE_UPDATED },
-    { path: "/companies", priority: 0.8, lastModified: DATA_UPDATED },
-    { path: "/about", priority: 0.3, lastModified: SITE_UPDATED },
-    { path: "/editorial-policy", priority: 0.3, lastModified: TRUST_UPDATED },
-    { path: "/methodology", priority: 0.3, lastModified: TRUST_UPDATED },
-    { path: "/disclaimer", priority: 0.2, lastModified: SITE_UPDATED },
-    { path: "/privacy-policy", priority: 0.2, lastModified: SITE_UPDATED },
-    { path: "/terms", priority: 0.2, lastModified: SITE_UPDATED },
-    { path: "/contact", priority: 0.2, lastModified: SITE_UPDATED },
+    { path: "/", priority: 1.0, lastModified: d(U.home) },
+    { path: "/tools", priority: 0.9, lastModified: d(U.tools) },
+    { path: "/companies", priority: 0.8, lastModified: d(U.companies) },
+    { path: "/about", priority: 0.3, lastModified: d(U.about) },
+    {
+      path: "/editorial-policy",
+      priority: 0.3,
+      lastModified: d(EDITORIAL_POLICY_UPDATED_ISO),
+    },
+    { path: "/methodology", priority: 0.3, lastModified: d(U.methodology) },
+    { path: "/disclaimer", priority: 0.2, lastModified: d(U.disclaimer) },
+    {
+      path: "/privacy-policy",
+      priority: 0.2,
+      lastModified: d(U.privacyPolicy),
+    },
+    { path: "/terms", priority: 0.2, lastModified: d(U.terms) },
+    { path: "/contact", priority: 0.2, lastModified: d(U.contact) },
   ];
 
   const toolPages: Entry[] = tools.map((tool) => ({
     path: tool.href,
     priority: tool.sitemapPriority,
-    lastModified: SITE_UPDATED,
+    lastModified: d(tool.updatedISO),
   }));
 
   const industryPages: Entry[] = Object.entries(INDUSTRY_SLUGS)
@@ -57,11 +66,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .map(([, slug]) => ({
       path: `/companies/industry/${slug}`,
       priority: 0.7,
-      lastModified: DATA_UPDATED,
+      lastModified: d(U.companyData),
     }));
 
   const guidePages: Entry[] = [
-    { path: "/guides", priority: 0.6, lastModified: SITE_UPDATED },
+    { path: "/guides", priority: 0.6, lastModified: d(U.guidesIndex) },
     ...guides.map((g) => ({
       path: g.href,
       priority: 0.7,
@@ -70,40 +79,40 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   const longtailPages: Entry[] = [
-    { path: "/take-home", priority: 0.6, lastModified: LONGTAIL_UPDATED },
-    { path: "/furusato", priority: 0.6, lastModified: LONGTAIL_UPDATED },
+    { path: "/take-home", priority: 0.6, lastModified: d(U.takeHomeIndex) },
+    { path: "/furusato", priority: 0.6, lastModified: d(U.furusatoIndex) },
     ...INCOME_LEVELS.flatMap((l) => [
       {
         path: `/take-home/${l.slug}`,
         priority: 0.6,
-        lastModified: LONGTAIL_UPDATED,
+        lastModified: d(U.takeHomeIncome),
       },
       {
         path: `/furusato/${l.slug}`,
         priority: 0.6,
-        lastModified: LONGTAIL_UPDATED,
+        lastModified: d(U.furusatoIncome),
       },
     ]),
-    { path: "/monthly", priority: 0.6, lastModified: MONTHLY_UPDATED },
+    { path: "/monthly", priority: 0.6, lastModified: d(U.monthly) },
     ...MONTHLY_LEVELS.map((l) => ({
       path: `/monthly/${l.slug}`,
       priority: 0.6,
-      lastModified: MONTHLY_UPDATED,
+      lastModified: d(U.monthly),
     })),
     ...GIFT_LEVELS.map((l) => ({
       path: `/gift-tax/${l.slug}`,
       priority: 0.6,
-      lastModified: AMOUNT_UPDATED,
+      lastModified: d(U.amount),
     })),
     ...RETIREMENT_LEVELS.map((l) => ({
       path: `/retirement-tax/${l.slug}`,
       priority: 0.6,
-      lastModified: AMOUNT_UPDATED,
+      lastModified: d(U.amount),
     })),
     ...BONUS_LEVELS.map((l) => ({
       path: `/bonus/${l.slug}`,
       priority: 0.6,
-      lastModified: BONUS_UPDATED,
+      lastModified: d(U.bonus),
     })),
   ];
 

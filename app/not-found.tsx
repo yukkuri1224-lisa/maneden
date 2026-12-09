@@ -1,7 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Container } from "@/components/common/Container";
 import { liveTools } from "@/lib/tools-registry";
+
+/**
+ * 404 ページの title。HTTP ステータス 404 と noindex は Next.js が付ける（ここでは指定しない）。
+ */
+export const metadata: Metadata = {
+  title: "ページが見つかりません",
+};
 
 /**
  * カスタム 404 ページ。

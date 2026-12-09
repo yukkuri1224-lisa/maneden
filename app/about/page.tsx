@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/common/JsonLd";
 import { organizationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 export const metadata: Metadata = pageMetadata({
   title: "運営者情報・免責事項",
@@ -18,7 +19,7 @@ export default function AboutPage() {
     <ArticlePage
       title="運営者情報・免責事項"
       href="/about"
-      updated="2026年8月6日"
+      updated={formatJaDate(PAGE_UPDATED_ISO.about)}
     >
       <JsonLd data={organizationJsonLd()} />
       <p>
@@ -41,7 +42,8 @@ export default function AboutPage() {
         </li>
       </ul>
       <p>
-        本サイトは無料の情報・計算ツールの提供とアフィリエイト広告のみで運営しており、利用者への商品・サービスの直接販売は行っていません。そのため、所在地・電話番号は掲載していません。ご連絡は上記メールまでお願いします。
+        本サイトは、Google AdSense
+        などの広告と、アフィリエイトプログラムによる広告の収益で運営しており、利用者への商品・サービスの直接販売は行っていません。そのため、所在地・電話番号は掲載していません。ご連絡は上記メールまでお願いします。
       </p>
 
       <h2>運営方針</h2>
@@ -103,7 +105,11 @@ export default function AboutPage() {
 
       <h2>広告について</h2>
       <p>
-        本サイトは、第三者が提供するアフィリエイトプログラム等による広告を掲載する場合があります。広告部分には「PR」と表示します。
+        本サイトは、第三者配信の広告サービス（Google
+        AdSense）による広告を掲載しています。また、アフィリエイトプログラムによる広告を掲載する場合があり、その部分には「PR」と表示します。広告主・提携先が記事の内容や計算結果に関与することはありません（詳しくは
+        <a href="/editorial-policy">編集方針・制作体制</a>
+        ）。Cookie の扱いは<a href="/privacy-policy">プライバシーポリシー</a>
+        をご覧ください。
       </p>
     </ArticlePage>
   );

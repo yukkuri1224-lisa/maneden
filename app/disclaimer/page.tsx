@@ -4,6 +4,7 @@ import { ArticlePage } from "@/components/common/ArticlePage";
 import { TAX_YEAR } from "@/lib/constants/tax-tables";
 import { siteConfig } from "@/lib/site-config";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate, PAGE_UPDATED_ISO } from "@/lib/seo/page-updates";
 
 export const metadata: Metadata = pageMetadata({
   title: "免責事項",
@@ -16,7 +17,11 @@ export default function DisclaimerPage() {
   const reiwaYear = TAX_YEAR - 2018;
 
   return (
-    <ArticlePage title="免責事項" href="/disclaimer" updated="2026年8月12日">
+    <ArticlePage
+      title="免責事項"
+      href="/disclaimer"
+      updated={formatJaDate(PAGE_UPDATED_ISO.disclaimer)}
+    >
       <p>
         {siteConfig.name}
         （以下「当サイト」）が提供する計算ツール・記事・企業データをご利用いただく前に、以下の内容をご確認ください。

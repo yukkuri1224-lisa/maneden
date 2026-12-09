@@ -13,6 +13,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("subsidy-finder")!;
 
@@ -170,7 +171,7 @@ export default function SubsidyFinderPage() {
 
         <ToolMeta
           toolId="subsidy-finder"
-          updated="2026年8月6日"
+          updated={formatJaDate(tool.updatedISO)}
           basis="掲載する制度名・受給額は概算の目安です。実際の要件・金額・公募期間は、各制度の公式サイトや公募要領で必ずご確認ください。"
         />
       </div>

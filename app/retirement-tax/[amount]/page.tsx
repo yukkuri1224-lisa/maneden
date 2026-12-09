@@ -19,6 +19,11 @@ import { articleJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
+import {
+  formatJaDate,
+  PAGE_UPDATED_ISO,
+  toJstDateTime,
+} from "@/lib/seo/page-updates";
 
 export const dynamicParams = false;
 
@@ -27,7 +32,7 @@ export function generateStaticParams() {
 }
 
 const PUBLISHED = "2026-12-04T00:00:00+09:00";
-const MODIFIED = "2026-12-04T00:00:00+09:00";
+const MODIFIED = toJstDateTime(PAGE_UPDATED_ISO.amount);
 /** 見出しの答えに使う代表的な勤続年数（大卒・定年） */
 const HEADLINE_YEARS = [38, 20];
 
@@ -127,7 +132,7 @@ export default async function RetirementTaxAmountPage({
       />
 
       <p className="mt-4 text-xs text-muted-foreground">
-        2026年の税率で計算・最終更新：2026年12月4日
+        2026年の税率で計算・最終更新：{formatJaDate(PAGE_UPDATED_ISO.amount)}
       </p>
       <h1 className="mt-2 text-2xl font-bold sm:text-3xl">
         退職金{level.man}万円の税金と手取りは？

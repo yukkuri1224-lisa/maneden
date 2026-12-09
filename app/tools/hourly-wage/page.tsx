@@ -16,6 +16,7 @@ import { faqJsonLd, webApplicationJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { getToolById } from "@/lib/tools-registry";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { formatJaDate } from "@/lib/seo/page-updates";
 
 const tool = getToolById("hourly-wage")!;
 
@@ -222,7 +223,7 @@ export default function HourlyWagePage() {
 
         <ToolMeta
           toolId="hourly-wage"
-          updated="2026年8月7日"
+          updated={formatJaDate(tool.updatedISO)}
           basis="年間52週・入力した労働時間をもとにした概算です。金額はすべて額面（税・社会保険を引く前）で、手取りではありません。"
         />
       </div>

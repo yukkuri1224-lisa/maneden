@@ -46,9 +46,9 @@ export const guides: Guide[] = [
     description:
       "iDeCoと新NISAの違いを比較表でわかりやすく整理。どちらから始めるべきか、併用するメリットと注意点、会社員の使い分けまで、シミュレーターで数字を確かめながら解説します。",
     readingMinutes: 6,
-    updated: "2026年8月10日",
+    updated: "2026年12月3日",
     publishedISO: "2026-08-10",
-    updatedISO: "2026-08-10",
+    updatedISO: "2026-12-03",
     sources: [
       {
         label: "金融庁 NISA特設ウェブサイト",
@@ -67,7 +67,13 @@ export const guides: Guide[] = [
         href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
       },
     ],
-    revisions: [{ date: "2026年8月10日", note: "公開" }],
+    revisions: [
+      {
+        date: "2026年12月3日",
+        note: "参考文献（一次情報）、執筆・確認の体制、誤りの報告窓口を追加",
+      },
+      { date: "2026年8月10日", note: "公開" },
+    ],
   },
   {
     slug: "furusato-nouzei",
@@ -77,9 +83,9 @@ export const guides: Guide[] = [
     description:
       "ふるさと納税の仕組み（実質2,000円で返礼品と税の控除）、限度額の決まり方、やり方（ワンストップ特例・確定申告）、注意点をやさしく解説。自分の上限額はシミュレーターで確認できます。",
     readingMinutes: 5,
-    updated: "2026年8月10日",
+    updated: "2026年12月3日",
     publishedISO: "2026-08-10",
-    updatedISO: "2026-08-10",
+    updatedISO: "2026-12-03",
     sources: [
       {
         label: "総務省 ふるさと納税ポータル（控除の仕組み）",
@@ -94,7 +100,13 @@ export const guides: Guide[] = [
         href: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
       },
     ],
-    revisions: [{ date: "2026年8月10日", note: "公開" }],
+    revisions: [
+      {
+        date: "2026年12月3日",
+        note: "参考文献（一次情報）、執筆・確認の体制、誤りの報告窓口を追加",
+      },
+      { date: "2026年8月10日", note: "公開" },
+    ],
   },
   {
     slug: "kaishain-tedori",
@@ -104,9 +116,9 @@ export const guides: Guide[] = [
     description:
       "額面（年収）と手取りの違い、給料から引かれる社会保険料・所得税・住民税の中身、手取りの目安、手取りを増やす方法をやさしく解説。自分の手取りはシミュレーターで計算できます。",
     readingMinutes: 5,
-    updated: "2026年8月10日",
+    updated: "2026年12月3日",
     publishedISO: "2026-08-10",
-    updatedISO: "2026-08-10",
+    updatedISO: "2026-12-03",
     sources: [
       {
         label: "国税庁 No.1410 給与所得控除",
@@ -129,7 +141,13 @@ export const guides: Guide[] = [
         href: "https://jsite.mhlw.go.jp/tokyo-hellowork/list/tachikawa/kyushokusha/koyouhokenryouritu08.html",
       },
     ],
-    revisions: [{ date: "2026年8月10日", note: "公開" }],
+    revisions: [
+      {
+        date: "2026年12月3日",
+        note: "参考文献（一次情報）、執筆・確認の体制、誤りの報告窓口を追加",
+      },
+      { date: "2026年8月10日", note: "公開" },
+    ],
   },
 ];
 
