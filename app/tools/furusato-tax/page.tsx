@@ -24,7 +24,7 @@ import { formatJaDate } from "@/lib/seo/page-updates";
 const tool = getToolById("furusato-tax")!;
 
 const description =
-  "年収（給与／事業所得）と家族構成から、自己負担2,000円で済むふるさと納税の控除上限額の目安を計算。年収別の限度額早見表つき。寄付額と自己負担の関係もグラフで可視化。登録不要・無料。";
+  "給与年収または事業所得と家族構成から、ふるさと納税の上限額を試算できます。すでに寄付した合計額を入力すると、残りの目安も分かります。";
 
 /** ビルド時に生成する年収別の限度額早見表 */
 const furusatoTable = buildFurusatoTable();
@@ -33,7 +33,7 @@ const faqs = [
   {
     question: "ふるさと納税の上限額を超えて寄付するとどうなりますか？",
     answer:
-      "上限を超えた分は控除されず、そのまま自己負担になります。上限額の範囲内なら、実質負担は2,000円で済みます。",
+      "住民税の特例控除には上限があり、自己負担が2,000円を超えます。所得税の寄付金控除や住民税の基本控除が適用される場合があるため、超過額がそのまま追加負担になるとは限りません。",
   },
   {
     question: "上限額は何で決まりますか？",
@@ -48,18 +48,18 @@ const faqs = [
   {
     question: "年収別の限度額早見表はありますか？",
     answer:
-      "はい。このページ下部に、年収300万〜2,000万円・家族構成別（独身／夫婦／子あり）のふるさと納税 限度額の早見表を掲載しています。社会保険料は年収の約15%で概算した目安です。ご自身の正確な金額は、上部のシミュレーターで社会保険料や扶養の条件を入れて計算してください。",
+      "はい。このページ下部に、年収300万〜2,000万円・家族構成別（独身／夫婦／子あり）のふるさと納税 限度額の早見表を掲載しています。社会保険料は年収の約15%で概算した目安です。ご自身の条件に近い目安は、上部のシミュレーターで社会保険料や扶養の条件を入れて計算してください。",
   },
   {
     question: "上限額は「いつの年収」で計算しますか？",
     answer:
-      "ふるさと納税の控除は、寄付した年（1〜12月）の所得に対する住民税・所得税から行われます。そのため上限額は、前年の年収ではなく「寄付する年の見込み年収」で判断します。年の途中では確定しないため、直近の年収や見込みをもとに、上限の8〜9割程度に抑えておくと安心です。",
+      "寄付する年の1〜12月の見込み収入で試算してください。確定申告では寄付した年分の所得税と翌年度の住民税に、ワンストップ特例では翌年度の住民税にまとめて反映されます。",
   },
 ];
 
 export const metadata: Metadata = pageMetadata({
   title:
-    "ふるさと納税 限度額シミュレーター＆年収別早見表｜自己負担2,000円の目安を無料計算",
+    "ふるさと納税の上限額シミュレーター｜残りの寄付額と年収別早見表",
   ogTitle: tool.title,
   description,
   path: tool.href,
@@ -88,19 +88,17 @@ export default function FurusatoTaxPage() {
       <div className="mt-4">
         <h1 className="text-2xl font-bold sm:text-3xl">{tool.title}</h1>
         <p className="mt-3 max-w-2xl text-muted-foreground">{description}</p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          ※
-          本計算は目安です。他の控除の有無で上限は変わります。正確な金額は寄付先・自治体でご確認ください。
+        <p className="mt-2 text-sm text-muted-foreground">
+          寄付する年の見込み額を入力してください。医療費控除などで上限は変わります。
         </p>
-        <p className="mt-2 text-xs text-muted-foreground">
-          <Link href="/furusato" className="text-primary underline">
-            年収別ふるさと納税 上限額一覧
-          </Link>
-          から、年収ごとの目安をすぐ確認できます。
-        </p>
+        <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary underline">
+          <a href="#income-table">年収・家族構成別の早見表</a>
+          <Link href="/guides/furusato-nouzei#gendo">上限額とは？</Link>
+          <Link href="/furusato">年収別の詳しい解説</Link>
+        </div>
       </div>
 
-      <div className="mt-8">
+      <div id="calculator" className="mt-8 scroll-mt-24">
         <Suspense
           fallback={
             <div className="h-96 w-full animate-pulse rounded-md bg-muted" />
@@ -120,19 +118,27 @@ export default function FurusatoTaxPage() {
 
       <AdSlot className="mt-10" />
 
-      <section className="mt-14">
+      <section id="income-table" className="mt-14 scroll-mt-24">
         <h2 className="text-xl font-bold">ふるさと納税 限度額の年収別早見表</h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
           給与年収と家族構成から、自己負担2,000円で済むふるさと納税の
           <strong className="text-foreground">控除上限額の目安</strong>
           をまとめた早見表です。まずはこの表でおおよその金額をつかみ、
-          正確な額は上のシミュレーターで社会保険料や扶養の条件を入れて確認してください。
+          <a href="#calculator" className="text-primary underline">
+            社会保険料や扶養の条件を入れて試算
+          </a>
+          してください。
         </p>
-        <div className="mt-5 overflow-x-auto rounded-md border">
+        <div
+          role="region"
+          aria-label="年収別早見表（横にスクロールできます）"
+          tabIndex={0}
+          className="mt-5 overflow-x-auto rounded-md border"
+        >
           <table className="w-full border-collapse text-sm">
             <thead>
               <tr className="bg-muted/60">
-                <th className="sticky left-0 z-10 bg-muted/60 px-3 py-3 text-left font-semibold whitespace-nowrap">
+                <th className="sticky left-0 z-10 bg-muted px-3 py-3 text-left font-semibold whitespace-nowrap">
                   給与年収
                 </th>
                 {FURUSATO_TABLE_COLUMNS.map((col) => (
@@ -157,7 +163,7 @@ export default function FurusatoTaxPage() {
                   <th
                     scope="row"
                     className={`sticky left-0 z-10 px-3 py-2.5 text-left font-semibold whitespace-nowrap tabular-nums ${
-                      i % 2 === 1 ? "bg-muted/30" : "bg-background"
+                      i % 2 === 1 ? "bg-muted" : "bg-background"
                     }`}
                   >
                     {formatManYen(row.income, 0)}
@@ -186,16 +192,17 @@ export default function FurusatoTaxPage() {
           <h2 className="text-xl font-bold">ふるさと納税の仕組みと上限額</h2>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
             <p>
-              ふるさと納税は、自治体への寄付を通じて、
-              <strong className="text-foreground">
-                寄付額から2,000円を引いた金額が所得税・住民税から控除
-              </strong>
-              される制度です。実質2,000円の負担で各地の返礼品を受け取れます。
+              ふるさと納税の上限額は、必要な手続きをしたときに自己負担が年間2,000円で済む寄付総額の目安です。
+              <strong className="text-foreground">住民税の所得割額</strong>
+              などで決まります。上限を超えると自己負担が増えます。
             </p>
             <p>
-              ただし控除には上限があり、これは主に
-              <strong className="text-foreground">住民税の所得割額</strong>
-              で決まります。上限を超えて寄付すると、超過分は自己負担になります。
+              <a
+                href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm"
+                className="text-primary underline"
+              >
+                国税庁の解説で控除の内訳を確認する
+              </a>
             </p>
             <p>
               本ツールでは「住民税所得割額 × 20% ÷ (90% − 所得税率 × 1.021) +
