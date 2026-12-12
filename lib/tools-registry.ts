@@ -57,7 +57,7 @@ export const tools: Tool[] = [
     icon: Gift,
     status: "live",
     sitemapPriority: 0.9,
-    updatedISO: "2026-11-27",
+    updatedISO: "2026-12-13",
   },
   {
     id: "salary-take-home",
