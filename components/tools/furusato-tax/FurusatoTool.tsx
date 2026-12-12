@@ -88,7 +88,11 @@ export function FurusatoTool() {
             aria-invalid={invalid}
             aria-describedby="remaining"
           />
-          <p id="remaining" role="status" className="font-semibold tabular-nums">
+          <p
+            id="remaining"
+            role="status"
+            className="font-semibold tabular-nums"
+          >
             {invalid
               ? "寄付額は0以上の整数で入力してください。"
               : remaining < 0
@@ -114,9 +118,7 @@ export function FurusatoTool() {
           </Card>
         )}
         <ShareBar
-          shareText={`ふるさと納税の控除上限額は${formatYen(
-            result.donationLimit,
-          )}でした。`}
+          shareText={`上限の目安は${formatYen(result.donationLimit)}です。`}
           hashtags={["ふるさと納税", "まねでん"]}
           note="年収や扶養などの計算条件が共有URLに含まれます。"
         />
