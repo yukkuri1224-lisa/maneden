@@ -83,9 +83,9 @@ export const guides: Guide[] = [
     description:
       "ふるさと納税の仕組み（実質2,000円で返礼品と税の控除）、限度額の決まり方、やり方（ワンストップ特例・確定申告）、注意点をやさしく解説。自分の上限額はシミュレーターで確認できます。",
     readingMinutes: 5,
-    updated: "2026年12月13日",
+    updated: "2026年12月12日",
     publishedISO: "2026-08-10",
-    updatedISO: "2026-12-13",
+    updatedISO: "2026-12-12",
     sources: [
       {
         label: "国税庁 No.1155 ふるさと納税（寄附金控除）",
@@ -106,7 +106,7 @@ export const guides: Guide[] = [
     ],
     revisions: [
       {
-        date: "2026年12月13日",
+        date: "2026年12月12日",
         note: "控除時期と上限超過時の説明を修正し、寄附済みの金額を引く例を追加",
       },
       {
