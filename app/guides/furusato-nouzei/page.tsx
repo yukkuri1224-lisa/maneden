@@ -14,11 +14,11 @@ import { pageMetadata } from "@/lib/seo/metadata";
 const guide = getGuideBySlug("furusato-nouzei")!;
 
 const description =
-  "ふるさと納税の仕組み（実質2,000円で返礼品と税の控除）、限度額の決まり方、やり方（ワンストップ特例・確定申告）、注意点をやさしく解説。自分の上限額はシミュレーターで確認できます。";
+  "ふるさと納税の仕組み（実質2,000円で返礼品と税の控除）、上限額の決まり方、やり方（ワンストップ特例・確定申告）、注意点をやさしく解説。自分の上限額はシミュレーターで確認できます。";
 
 const toc = [
   { id: "shikumi", label: "ふるさと納税の仕組み" },
-  { id: "gendo", label: "限度額の決まり方" },
+  { id: "gendo", label: "ふるさと納税の上限額とは？" },
   { id: "yarikata", label: "やり方（4ステップ）" },
   { id: "onestop", label: "ワンストップ特例と確定申告" },
   { id: "chuui", label: "注意点" },
@@ -30,12 +30,12 @@ const faqs = [
   {
     question: "「実質2,000円」とはどういう意味ですか？",
     answer:
-      "ふるさと納税では、寄附した額のうち2,000円を超える部分が、原則として翌年の所得税・住民税から控除されます。つまり自己負担は2,000円だけで、その2,000円で返礼品を受け取れる、というのが「実質2,000円」の意味です。ただし控除には上限（限度額）があり、上限を超えた分は自己負担になります。",
+      "例えば、同じ年に2つの自治体へ各15,000円を寄附すると、合計は30,000円です。上限内で必要な手続きをすれば、税負担が合計28,000円軽くなります。自己負担の2,000円は年間の合計に対してかかります。",
   },
   {
     question: "限度額を超えて寄附するとどうなりますか？",
     answer:
-      "限度額を超えた部分は税金から控除されず、まるごと自己負担になります。損をしないためには、事前に自分の限度額を確認し、その範囲内で寄附することが大切です。限度額は年収や家族構成で決まります。",
+      "住民税の特例控除には上限があるため、自己負担が2,000円を超えます。所得税の寄附金控除や住民税の基本控除が適用される場合があり、超過額のすべてが自己負担になるとは限りません。",
   },
   {
     question: "ワンストップ特例とは何ですか？",
@@ -84,7 +84,7 @@ const steps = [
   },
   {
     title: "④ 税金が軽くなる",
-    desc: "翌年の所得税の還付・住民税の控除という形で、寄附額（−2,000円）が戻ります。",
+    desc: "翌年度の住民税の決定通知書で寄附金税額控除を確認しましょう。",
   },
 ];
 
@@ -106,8 +106,8 @@ const oneStopRows = [
   },
   {
     label: "控除される税金",
-    onestop: "翌年の住民税から",
-    tax: "所得税の還付＋住民税から",
+    onestop: "翌年度の住民税のみ",
+    tax: "寄附した年分の所得税と翌年度の住民税",
   },
 ];
 
@@ -132,44 +132,40 @@ export default function FurusatoNouzeiGuide() {
         <div className="rounded-md border border-primary/30 bg-primary/5 p-5 sm:p-6">
           <p className="text-sm font-bold text-primary">ひとことで言うと</p>
           <p className="mt-2 text-[15px] leading-7 text-muted-foreground">
-            ふるさと納税は、
+            ふるさと納税は、自分で選んだ自治体に寄附できる制度です。
             <strong className="font-semibold text-foreground">
-              実質2,000円の自己負担で、応援したい自治体に寄附して返礼品を受け取れる
+              年間の寄附総額が上限内なら、必要な手続きで2,000円を超える部分だけ税負担が軽くなります。
             </strong>
-            制度です。寄附額のうち2,000円を超える部分は、原則として
-            <strong className="font-semibold text-foreground">
-              翌年の所得税・住民税から控除
-            </strong>
-            されます。ただし控除には上限があるため、
-            <strong className="font-semibold text-foreground">
-              自分の限度額の範囲内で寄附する
-            </strong>
-            のが鉄則です。
+            例えば年間3万円の寄附なら、軽減額は合計2万8,000円です。
           </p>
         </div>
 
         <GuideSection id="shikumi" title="ふるさと納税の仕組み">
           <p>
-            寄附をすると、<strong>寄附額 − 2,000円</strong>
-            が、翌年の税金から差し引かれます。所得税は還付（またはその年の税額から控除）、住民税は翌年度の税額から控除される形です。結果として、実質2,000円の負担で返礼品を受け取れる、というわけです。
+            <strong>確定申告をする場合</strong>
+            は、寄附した年分の所得税と翌年度の住民税に反映されます。例えば2026年中の寄附なら、2026年分の所得税と2027年度の住民税が対象です。
           </p>
           <p>
-            つまり「税金が安くなる」というより、
-            <strong>
-              本来納める税金を先に別の自治体へ寄附し、その分を控除してもらう
-            </strong>
-            イメージです。返礼品のぶんだけお得になる、と考えると分かりやすいでしょう。
+            <strong>ワンストップ特例を使う場合</strong>
+            は、所得税分もまとめて翌年度の住民税から差し引かれます。所得税の還付はありません。
           </p>
         </GuideSection>
 
-        <GuideSection id="gendo" title="限度額の決まり方">
+        <GuideSection id="gendo" title="ふるさと納税の上限額とは？">
           <p>
-            自己負担2,000円で済む寄附の上限（限度額）は、
-            <strong>年収と家族構成</strong>
-            でおおよそ決まります。年収が高いほど限度額は大きく、扶養している家族が多いほど小さくなる傾向があります。iDeCoや医療費控除など、ほかの控除が多い年も限度額は下がります。
+            上限額（限度額）とは、<strong>自己負担が2,000円で済む年間の寄附総額の目安</strong>
+            です。寄附する本人のその年の所得や扶養、医療費控除などで変わります。
           </p>
           <p>
-            限度額を超えた寄附は自己負担になってしまうため、寄附の前に必ず自分の上限を確認しましょう。
+            例えば上限の目安が5万円で、すでに3万円を寄附していれば、残りの目安は2万円です。共働きの場合は夫婦それぞれで計算します。
+          </p>
+          <p>
+            <Link href="/tools/furusato-tax" className="font-semibold text-primary underline">
+              自分の上限額と残りの寄附額を試算する
+            </Link>
+            <Link href="/tools/furusato-tax#income-table" className="mt-3 block text-primary underline">
+              年収・家族構成別の早見表を見る
+            </Link>
           </p>
         </GuideSection>
 
@@ -185,7 +181,7 @@ export default function FurusatoNouzeiGuide() {
         </GuideSection>
 
         <GuideSection id="onestop" title="ワンストップ特例と確定申告の違い">
-          <p>控除の手続きには2つの方法があります。どちらか一方で申請します。</p>
+          <p>控除の手続きには2つの方法があります。ワンストップ特例の申請後に医療費控除などで確定申告をすると、特例は無効になります。申請済みの寄附も含め、その年のすべてのふるさと納税を申告してください。</p>
           <div className="overflow-x-auto rounded-md border">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead className="bg-muted/50">
@@ -224,11 +220,11 @@ export default function FurusatoNouzeiGuide() {
           <ul className="list-disc space-y-1.5 pl-5">
             <li>
               <strong>限度額の超過に注意</strong>
-              。超えた分は控除されず自己負担になる
+              。年間の寄附総額が上限を超えると自己負担が増える
             </li>
             <li>
               寄附はその年の<strong>12月31日まで</strong>
-              に完了する（翌年の控除に反映）
+              に完了する
             </li>
             <li>
               ワンストップ特例は原則<strong>翌年1月10日必着</strong>
