@@ -31,9 +31,9 @@ export function ResultPanel({ result }: { result: FurusatoResult }) {
           {formatYen(limit)}
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
-          この額までの寄付なら、実質負担は{" "}
-          <span className="font-semibold text-foreground">2,000円</span>{" "}
-          で済む目安です
+          {result.donationLimit > 0
+            ? "年間の寄付総額に対する目安です。各自治体への寄付を合算してください。"
+            : "この条件では控除を見込めません。収入と社会保険料の入力をご確認ください。"}
         </p>
       </div>
 
