@@ -153,17 +153,24 @@ export default function FurusatoNouzeiGuide() {
 
         <GuideSection id="gendo" title="ふるさと納税の上限額とは？">
           <p>
-            上限額（限度額）とは、<strong>自己負担が2,000円で済む年間の寄附総額の目安</strong>
+            上限額（限度額）とは、
+            <strong>自己負担が2,000円で済む年間の寄附総額の目安</strong>
             です。寄附する本人のその年の所得や扶養、医療費控除などで変わります。
           </p>
           <p>
             例えば上限の目安が5万円で、すでに3万円を寄附していれば、残りの目安は2万円です。共働きの場合は夫婦それぞれで計算します。
           </p>
           <p>
-            <Link href="/tools/furusato-tax" className="font-semibold text-primary underline">
+            <Link
+              href="/tools/furusato-tax"
+              className="font-semibold text-primary underline"
+            >
               自分の上限額と残りの寄附額を試算する
             </Link>
-            <Link href="/tools/furusato-tax#income-table" className="mt-3 block text-primary underline">
+            <Link
+              href="/tools/furusato-tax#income-table"
+              className="mt-3 block text-primary underline"
+            >
               年収・家族構成別の早見表を見る
             </Link>
           </p>
@@ -181,7 +188,9 @@ export default function FurusatoNouzeiGuide() {
         </GuideSection>
 
         <GuideSection id="onestop" title="ワンストップ特例と確定申告の違い">
-          <p>控除の手続きには2つの方法があります。ワンストップ特例の申請後に医療費控除などで確定申告をすると、特例は無効になります。申請済みの寄附も含め、その年のすべてのふるさと納税を申告してください。</p>
+          <p>
+            控除の手続きには2つの方法があります。ワンストップ特例の申請後に医療費控除などで確定申告をすると、特例は無効になります。申請済みの寄附も含め、その年のすべてのふるさと納税を申告してください。
+          </p>
           <div className="overflow-x-auto rounded-md border">
             <table className="w-full min-w-[520px] border-collapse text-sm">
               <thead className="bg-muted/50">
