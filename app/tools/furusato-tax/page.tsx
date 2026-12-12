@@ -58,8 +58,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title:
-    "ふるさと納税の上限額シミュレーター｜残りの寄付額と年収別早見表",
+  title: "ふるさと納税の上限額シミュレーター｜残りの寄付額と年収別早見表",
   ogTitle: tool.title,
   description,
   path: tool.href,
