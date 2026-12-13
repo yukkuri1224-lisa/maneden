@@ -3,7 +3,6 @@ import {
   Geist,
   Geist_Mono,
   Noto_Serif_JP,
-  Zen_Kaku_Gothic_New,
 } from "next/font/google";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
@@ -24,15 +23,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
-
-// 日本語の本文・見出し用フォント（欧文/数字は Geist、日本語は Zen Kaku）
-const zenKaku = Zen_Kaku_Gothic_New({
-  variable: "--font-jp",
-  weight: ["400", "500", "700", "900"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: false,
 });
 
 // 見出し用の明朝（design-system/maneden/MASTER.md「4. 文字」）
@@ -99,7 +89,7 @@ export default function RootLayout({
     <html
       lang="ja"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${zenKaku.variable} ${notoSerifJp.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${notoSerifJp.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
