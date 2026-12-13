@@ -2,13 +2,21 @@
 
 import { type CSSProperties, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Minus, Plus, Menu, X } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Minus,
+  Plus,
+  Menu,
+  X,
+  ArrowRight,
+} from "lucide-react";
 import {
   budget,
   costs,
   examples,
   homes,
-  monthlyNet,
+  monthlyPayslip,
   parseYen,
   type Home,
 } from "./budget";
@@ -32,7 +40,36 @@ function Brand({ onHome }: { onHome: () => void }) {
       onClick={onHome}
       aria-label="まねでん 手取りに戻る"
     >
-      <span aria-hidden="true">給与明細</span>まねでん
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 46 42"
+        width="42"
+        height="40"
+        fill="none"
+      >
+        <path
+          fill="currentColor"
+          d="M7 34C3 23 5 4 19 2c10-2 17 4 18 14 1 5 4 10 7 13-2 2-5 2-8 0l-1 6C28 40 13 40 7 34Z"
+        />
+        <path
+          fill="white"
+          d="M15 33c-2-7-4-21 4-24 3-1 5 0 7 2 2-2 6-3 8 2l1 15-4 6Z"
+        />
+        <circle cx="22" cy="15" r="1.6" fill="currentColor" />
+        <circle cx="31" cy="15" r="1.6" fill="currentColor" />
+        <path fill="#e9a739" d="m24 18 4-2 4 2-4 2Z" />
+        <g
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+          transform="rotate(-9 25 30)"
+        >
+          <rect x="13" y="23" width="24" height="15" rx="1" fill="#fff" />
+          <path d="m13 23 12 9 12-9" />
+        </g>
+        <path d="M8 20c0 8 5 12 11 10l-4-9Z" fill="currentColor" />
+      </svg>
+      まねでん
     </button>
   );
 }
@@ -73,46 +110,34 @@ function Slider({
   );
 }
 
-function Basics({ compare }: { compare: () => void }) {
+function Basics() {
   return (
-    <>
-      <section className="lv-home">
-        <div>
-          <h2>どこで暮らす？</h2>
-          <p>実家、一人暮らし、社員寮の生活費を比較。</p>
-          <button className="lv-action" onClick={compare}>
-            生活費を比べる
-          </button>
-        </div>
-        <span className="lv-house" aria-hidden="true" />
-      </section>
-      <section className="lv-basics">
-        <h2>給料のきほん</h2>
-        <div>
-          <details>
-            <summary>額面と手取り、どう違う？</summary>
-            <p>
-              額面は会社から支給される総額。そこから社会保険料や税金などを引いた、実際に受け取るお金が手取りです。
-            </p>
-          </details>
-          <details>
-            <summary>給与明細の見方</summary>
-            <p>
-              「総支給額」から「控除合計」を引いた「差引支給額」を見てみましょう。寮費などがすでに引かれている場合は、生活費と二重に数えないようにしましょう。
-            </p>
-          </details>
-          <details>
-            <summary>2年目の手取りはどう変わる？</summary>
-            <p>
-              住民税は前年の所得をもとに決まります。就職した翌年の6月から給与天引きが始まると、同じ月給でも手取りが減ることがあります。ここでは住民税を含めて試算しています。
-              <a href="https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html">
-                住民税の仕組み（広島市）
-              </a>
-            </p>
-          </details>
-        </div>
-      </section>
-    </>
+    <section className="lv-basics">
+      <h2>給与明細の読み方</h2>
+      <div>
+        <details>
+          <summary>額面と手取り、どう違う？</summary>
+          <p>
+            額面は会社から支給される総額。そこから社会保険料や税金などを引いた、実際に受け取るお金が手取りです。
+          </p>
+        </details>
+        <details>
+          <summary>振込額はどこを見る？</summary>
+          <p>
+            「総支給額」から「控除合計」を引いた「差引支給額」が振込額の目安です。寮費などの天引きがある場合は、控除欄も確認してください。
+          </p>
+        </details>
+        <details>
+          <summary>2年目の手取りはどう変わる？</summary>
+          <p>
+            住民税は前年の所得をもとに決まります。就職した翌年の6月から給与天引きが始まると、同じ月給でも手取りが減ることがあります。ここでは住民税を含めて試算しています。
+            <a href="https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html">
+              住民税の仕組み（広島市）
+            </a>
+          </p>
+        </details>
+      </div>
+    </section>
   );
 }
 
@@ -126,7 +151,7 @@ export function LivingPreview() {
   const [draft, setDraft] = useState<Record<string, string>>({});
   const title = useRef<HTMLHeadingElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
-  const net = monthlyNet(salary);
+  const { net, insurance, taxes } = monthlyPayslip(salary);
   const { balance, total, annual, free, savings } = budget(
     net,
     plans[home],
@@ -189,71 +214,100 @@ export function LivingPreview() {
       {screen === "salary" && (
         <>
           <section className="lv-hero">
-            <h1 ref={title} tabIndex={-1}>
-              給料の先に、
-              <br />
-              暮らしが見える。
-            </h1>
-            <p>月給を変えて、手取りの目安をチェック。</p>
-            <div className="lv-device">
-              <div className="lv-salary">
-                <h2>額面の月給</h2>
-                <div className="lv-stepper">
-                  <button
-                    aria-label="月給を1万円減らす"
-                    disabled={salary <= 150000}
-                    onClick={() => setSalary(salary - 10000)}
-                  >
-                    <Minus />
-                  </button>
-                  <b>
-                    {salary / 10000}
-                    <small>万円</small>
-                  </b>
-                  <button
-                    aria-label="月給を1万円増やす"
-                    disabled={salary >= 500000}
-                    onClick={() => setSalary(salary + 10000)}
-                  >
-                    <Plus />
-                  </button>
-                </div>
-                <Slider
-                  label="額面の月給"
-                  min={150000}
-                  max={500000}
-                  step={10000}
-                  value={salary}
-                  onChange={setSalary}
-                />
-                <span aria-hidden="true" className="lv-pay" />
-              </div>
-              <div className="lv-net">
-                <h2>毎月の手取り目安</h2>
-                <b aria-live="polite">
-                  <small>約</small>
-                  {(net / 10000).toFixed(1)}
+            <div className="lv-salary">
+              <h1 ref={title} tabIndex={-1}>
+                手取り計算
+              </h1>
+              <p>月給（額面）</p>
+              <div className="lv-stepper">
+                <button
+                  aria-label="月給を1万円減らす"
+                  disabled={salary <= 150000}
+                  onClick={() => setSalary(salary - 10000)}
+                >
+                  <Minus />
+                </button>
+                <b>
+                  {salary / 10000}
                   <small>万円</small>
                 </b>
-                <div className="lv-meter" aria-hidden="true">
-                  <span style={{ width: (100 * net) / salary + "%" }} />
-                </div>
-                <button className="lv-action" onClick={() => go("costs")}>
-                  生活費を試算する
+                <button
+                  aria-label="月給を1万円増やす"
+                  disabled={salary >= 500000}
+                  onClick={() => setSalary(salary + 10000)}
+                >
+                  <Plus />
                 </button>
               </div>
+              <Slider
+                label="額面の月給"
+                min={150000}
+                max={500000}
+                step={10000}
+                value={salary}
+                onChange={setSalary}
+              />
+
+              <div className="lv-scale" aria-hidden="true">
+                <span>15万円</span>
+                <span>50万円</span>
+              </div>
+            </div>
+            <section className="lv-payslip" aria-label="給与明細の試算">
+              <div className="lv-caption">
+                給 与 明 細 <span>月平均</span>
+              </div>
+              <dl>
+                <div>
+                  <dt>総支給額</dt>
+                  <dd>
+                    {yen(salary)}
+                    <small>円</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>社会保険料</dt>
+                  <dd>
+                    − {yen(insurance)}
+                    <small>円</small>
+                  </dd>
+                </div>
+                <div>
+                  <dt>所得税・住民税</dt>
+                  <dd>
+                    − {yen(taxes)}
+                    <small>円</small>
+                  </dd>
+                </div>
+              </dl>
+              <div className="lv-net">
+                <h2>手取りの目安</h2>
+                <b aria-live="polite">
+                  {yen(net)}
+                  <small>円</small>
+                </b>
+              </div>
+            </section>
+            <div className="lv-next">
+              <button className="lv-action" onClick={() => go("costs")}>
+                生活費を試算する
+                <ArrowRight size={19} />
+              </button>
+              <button className="lv-compareLink" onClick={() => go("compare")}>
+                実家・一人暮らし・社員寮を比べる
+                <ChevronRight size={15} />
+              </button>
             </div>
             <details className="lv-assume">
-              <summary>住民税込みの月平均・計算条件</summary>
+              <summary>計算条件</summary>
               <p>
-                月給 × 12か月で年収{yen(salary * 12)}
-                円。東京都・40歳未満・独身・扶養なし・賞与なしで、年間手取りを12で割ると月
-                {yen(net)}円です。入社直後の振込額とは異なる場合があります。
+                年収{yen(salary * 12)}
+                円（月給×12か月）。東京都・40歳未満・独身・扶養なし・賞与なしで試算。手取りは住民税を含む年額の月平均で、初任給の振込額とは異なる場合があります。円未満の丸め差は税額に含めています。
               </p>
-              <Link href="/tools/salary-take-home">条件を詳しく設定する</Link>
+              <Link href="/tools/salary-take-home">条件を変更して計算する</Link>
             </details>
           </section>
-          <Basics compare={() => go("compare")} />
+          <Basics />
         </>
       )}
 
@@ -261,7 +315,7 @@ export function LivingPreview() {
         <section className="lv-sheet">
           {back("salary", "手取りに戻る")}
           <h1 ref={title} tabIndex={-1}>
-            毎月の生活費は？
+            毎月の生活費
           </h1>
           <p>手取りの目安　{yen(net)}円</p>
           <div className="lv-tabs" role="group" aria-label="暮らし方">
@@ -278,7 +332,7 @@ export function LivingPreview() {
               </button>
             ))}
           </div>
-          <p className="lv-note">金額は入力例です。自由に書き換えられます。</p>
+          <p className="lv-note">金額は編集できます（初期値は一例です）。</p>
           {costs.map((key) => {
             const amount = draft[key] ?? yen(plans[home][key]);
             const error = parseYen(amount) === null;
@@ -326,7 +380,7 @@ export function LivingPreview() {
               {invalid ? "—" : yen(total)}
               <small>円</small>
             </b>
-            <span className="lv-pencil" aria-hidden="true" />
+
             <button
               disabled={invalid}
               className="lv-action"
@@ -343,7 +397,7 @@ export function LivingPreview() {
           {back("costs", "生活費を変更")}
           <div className="lv-balance">
             <h1 ref={title} tabIndex={-1}>
-              {balance < 0 ? "毎月、足りないお金" : "毎月、残るお金"}
+              {balance < 0 ? "毎月の不足額" : "毎月残るお金"}
             </h1>
             <b
               className={Math.abs(balance) >= 1000000 ? "lv-large" : undefined}
@@ -357,10 +411,7 @@ export function LivingPreview() {
           </div>
           {balance > 0 ? (
             <div className="lv-saving">
-              <h2>
-                いくら貯める？
-                <span className="lv-pig" aria-hidden="true" />
-              </h2>
+              <h2>毎月の貯金額</h2>
               <b>
                 {yen(savings)}
                 <small>円</small>
@@ -386,11 +437,13 @@ export function LivingPreview() {
             </div>
           ) : (
             <p className="lv-review">
-              今の生活費では貯金に回せるお金がありません。家賃や食費を見直してみましょう。
+              {balance < 0
+                ? "生活費が手取りを超えています。"
+                : "手取りと生活費が同額です。"}
             </p>
           )}
           <button className="lv-action" onClick={() => go("compare")}>
-            別の暮らし方と比べる
+            暮らし方を比べる
           </button>
         </section>
       )}
@@ -399,11 +452,11 @@ export function LivingPreview() {
         <section className="lv-sheet lv-comparison">
           {back("salary", "手取りに戻る")}
           <h1 ref={title} tabIndex={-1}>
-            どこで暮らす？
+            暮らし方の比較
           </h1>
-          <p>手取り月{yen(net)}円で比べると</p>
-          <span className="lv-house" aria-hidden="true" />
-          <p className="lv-note">暮らし方を選ぶと生活費の例を編集できます。</p>
+          <p>手取り　月{yen(net)}円</p>
+
+          <p className="lv-note">各行から生活費を変更できます。</p>
           {homes.map((h) => {
             const estimate = budget(net, plans[h], goal);
             return (
@@ -441,7 +494,7 @@ export function LivingPreview() {
         </section>
       )}
       <div className="lv-bottom">
-        {brand}
+        <small>© まねでん</small>
         <nav aria-label="サイト情報">{nav}</nav>
       </div>
     </div>

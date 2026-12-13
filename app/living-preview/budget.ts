@@ -36,15 +36,18 @@ export const examples: Record<Home, Expenses> = {
   },
 };
 
-export function monthlyNet(gross: number) {
-  const { netIncome } = calculateSalaryTakeHome({
+export function monthlyPayslip(gross: number) {
+  const { netIncome, socialInsurance } = calculateSalaryTakeHome({
     income: gross * 12,
     prefecture: "tokyo",
     isOver40: false,
     hasSpouse: false,
     dependents: 0,
   });
-  return Math.round(netIncome / 12);
+  const net = Math.round(netIncome / 12);
+  const insurance = Math.round(socialInsurance / 12);
+  // 月平均の端数を税の行に寄せ、表示した3行から手取りを再現できるようにする。
+  return { net, insurance, taxes: gross - net - insurance };
 }
 
 export function budget(net: number, expenses: Expenses, goal: number) {
