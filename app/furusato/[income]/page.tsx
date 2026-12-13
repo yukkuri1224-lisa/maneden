@@ -8,10 +8,9 @@ import { Container } from "@/components/common/Container";
 import { TaxYearNote } from "@/components/common/ToolMeta";
 import { JsonLd } from "@/components/common/JsonLd";
 import { buttonVariants } from "@/components/ui/button";
-import { calculateFurusato } from "@/lib/calculators/furusato-tax";
-import { calculateSalaryTakeHome } from "@/lib/calculators/salary-take-home";
 import { TAX_YEAR } from "@/lib/constants/tax-tables";
-import { formatManYen } from "@/lib/format";
+import { estimateDonation } from "@/lib/longtail/furusato-estimate";
+import { formatYen } from "@/lib/format";
 import {
   adjacentLevels,
   FURUSATO_NOTES,
@@ -38,21 +37,8 @@ const PUBLISHED = "2026-08-13T00:00:00+09:00";
 /** 令和8年度税制改正（基礎控除・給与所得控除の引き上げ）を計算に反映した日 */
 const MODIFIED = toJstDateTime(PAGE_UPDATED_ISO.furusatoIncome);
 
-/** その年収（独身・扶養なし）でのふるさと納税上限額を、実社会保険料を用いて算出 */
 function furusatoLimitFor(income: number): number {
-  const s = calculateSalaryTakeHome({
-    income,
-    isOver40: false,
-    hasSpouse: false,
-    dependents: 0,
-  });
-  return calculateFurusato({
-    incomeType: "salary",
-    income,
-    socialInsurance: s.socialInsurance,
-    hasSpouse: false,
-    dependents: 0,
-  }).donationLimit;
+  return estimateDonation(income).limit;
 }
 
 export async function generateMetadata({
@@ -66,10 +52,7 @@ export async function generateMetadata({
 
   const limit = furusatoLimitFor(level.income);
   const title = `年収${level.man}万円のふるさと納税上限額は？自己負担2,000円で寄付できる額`;
-  const description = `年収${level.man}万円（独身・扶養なし）のふるさと納税の控除上限額は約${formatManYen(
-    limit,
-    0,
-  )}が目安。自己負担2,000円で寄付できる金額の計算方法と、家族構成・控除による違いを解説します。`;
+  const description = `年収${level.man}万円（独身・扶養なし）のふるさと納税の控除上限額は約${formatYen(limit)}が目安。自己負担2,000円で寄付できる金額の計算方法と、家族構成・控除による違いを解説します。`;
 
   return pageMetadata({ title, description, path: `/furusato/${income}` });
 }
@@ -84,6 +67,19 @@ export default async function FurusatoLevelPage({
   if (!level) notFound();
 
   const limit = furusatoLimitFor(level.income);
+  const single = estimateDonation(level.income);
+  const family = [
+    { label: "独身・共働き（配偶者控除等なし）", ...single },
+    { label: "配偶者の収入なし", ...estimateDonation(level.income, true) },
+    {
+      label: "配偶者控除等なし・高校生の子1人",
+      ...estimateDonation(level.income, false, 1),
+    },
+    {
+      label: "配偶者の収入なし・高校生の子1人",
+      ...estimateDonation(level.income, true, 1),
+    },
+  ];
   const note = FURUSATO_NOTES[level.man];
   const { prev, next } = adjacentLevels(level.man);
   // ページ固有のユニークデータ（近似重複回避）：隣接年収帯の上限額
@@ -93,10 +89,7 @@ export default async function FurusatoLevelPage({
   const faqs = [
     {
       question: `年収${level.man}万円のふるさと納税の上限額はいくらですか？`,
-      answer: `独身・扶養なしの場合で約${formatManYen(
-        limit,
-        0,
-      )}が目安です。この範囲内で寄付すれば、自己負担は2,000円で済みます。配偶者控除や扶養、住宅ローン控除・医療費控除・iDeCoなどがあると上限は下がります。`,
+      answer: `独身・扶養なしの場合で約${formatYen(limit)}が目安です。社会保険料や扶養の状況、ほかの控除によって変わります。`,
     },
     {
       question: "上限額はどうやって決まりますか？",
@@ -106,12 +99,12 @@ export default async function FurusatoLevelPage({
     {
       question: "上限額を超えて寄付するとどうなりますか？",
       answer:
-        "上限を超えた分は控除されず、そのまま自己負担になります。年収の見込みが変わることもあるため、上限の8〜9割程度に抑えておくと安心です。",
+        "自己負担が2,000円を超えることがあります。住民税の特例控除には上限がありますが、超過分にも所得税の寄附金控除や住民税の基本控除が適用される場合があります。",
     },
     {
       question: "いつの年収で計算しますか？",
       answer:
-        "寄付した年（1〜12月）の所得に対する住民税・所得税から控除されるため、前年ではなく「寄付する年の見込み年収」で判断します。年の途中では確定しないため、直近の年収や見込みで計算します。",
+        "寄付した年の見込み年収で計算します。確定申告をするとその年分の所得税と翌年度の住民税に、ワンストップ特例では翌年度の住民税に反映されます。",
     },
     {
       question: "確定申告は必要ですか？",
@@ -156,9 +149,9 @@ export default async function FurusatoLevelPage({
       <p className="mt-3 max-w-2xl text-[15px] leading-7">
         <strong className="text-foreground">
           年収{level.man}万円（独身・扶養なし）のふるさと納税の控除上限額は約
-          {formatManYen(limit, 0)}が目安です。
+          {formatYen(limit)}が目安です。
         </strong>{" "}
-        この金額までなら実質的な自己負担2,000円で寄付でき、超えた分は自己負担になります。配偶者控除や住宅ローン控除・iDeCoなどがあると上限は下がります。
+        東京都・40歳未満で試算しています。実際の上限は社会保険料や扶養の状況などで変わります。
       </p>
 
       {/* 結論 */}
@@ -167,7 +160,7 @@ export default async function FurusatoLevelPage({
           控除上限額の目安（自己負担2,000円）
         </p>
         <p className="mt-1 text-4xl font-bold text-primary tabular-nums sm:text-5xl">
-          約{formatManYen(limit, 0)}
+          約{formatYen(limit)}
         </p>
         <p className="mt-2 text-sm text-muted-foreground">
           独身・扶養なしの場合の目安
@@ -175,13 +168,13 @@ export default async function FurusatoLevelPage({
         {(prevLimit != null || nextLimit != null) && (
           <p className="mt-2 text-xs text-muted-foreground tabular-nums">
             {prev && prevLimit != null
-              ? `年収${prev.man}万→約${formatManYen(prevLimit, 0)}`
+              ? `年収${prev.man}万→約${formatYen(prevLimit)}`
               : ""}
             {prev && prevLimit != null && next && nextLimit != null
               ? " ／ "
               : ""}
             {next && nextLimit != null
-              ? `年収${next.man}万→約${formatManYen(nextLimit, 0)}`
+              ? `年収${next.man}万→約${formatYen(nextLimit)}`
               : ""}
           </p>
         )}
@@ -199,10 +192,7 @@ export default async function FurusatoLevelPage({
 
       {/* CTA */}
       <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Link
-          href={`/tools/furusato-tax?inc=${level.income}`}
-          className={cn(buttonVariants({ size: "lg" }))}
-        >
+        <Link href={single.href} className={cn(buttonVariants({ size: "lg" }))}>
           家族構成を入れて上限額を計算する
           <ArrowRight className="size-4" />
         </Link>
@@ -231,7 +221,7 @@ export default async function FurusatoLevelPage({
               <strong className="text-foreground">住民税の所得割額</strong>
               で決まります。年収{level.man}
               万円（独身・扶養なし）では、控除上限額は約
-              {formatManYen(limit, 0)}が目安です。
+              {formatYen(limit)}が目安です。
             </p>
             <h3 className="text-base font-bold text-foreground">
               上限額の計算式
@@ -245,7 +235,7 @@ export default async function FurusatoLevelPage({
               などで住民税の所得割が下がると、ふるさと納税の上限も下がる点に注意が必要です。
             </p>
             <p>
-              上限の範囲内で寄付すれば、実質的な自己負担は2,000円だけで各地の返礼品を受け取れます。上限を超えた分は控除されず自己負担になるため、年収の見込みがぶれることも考えて、上限の8〜9割程度に抑えるのが安心です。
+              年収がまだ確定していない場合は、寄付を追加する前に、年内の給与や賞与の見込みを更新して再計算しましょう。
             </p>
           </div>
         </section>
@@ -256,18 +246,28 @@ export default async function FurusatoLevelPage({
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
             <p>
-              上限額は住民税の所得割で決まるため、
-              <strong className="text-foreground">
-                控除が増えると上限は下がります
-              </strong>
-              。配偶者控除の対象となる配偶者や、16歳以上の扶養家族がいる場合は、その分だけ上限が小さくなります。共働きで配偶者控除を受けない場合は、独身とほぼ同じ上限になります。
+              共働きの場合は寄付する本人の年収で確認します。社会保険料は年額約
+              {formatYen(single.socialInsurance)}
+              です。子は16〜18歳で一般扶養控除の対象とし、配偶者は70歳未満と仮定しています。本人の合計所得が1,000万円を超える場合、配偶者控除は適用されません。
             </p>
+            <ul className="divide-y rounded-lg border">
+              {family.map((row) => (
+                <li key={row.label}>
+                  <Link
+                    href={row.href}
+                    className="flex flex-wrap items-center justify-between gap-2 p-3 hover:bg-muted"
+                  >
+                    <span>{row.label}</span>
+                    <span className="font-semibold text-primary tabular-nums underline">
+                      {formatYen(row.limit)}（条件を変更）
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <p>
-              このページは独身・扶養なしの目安です。配偶者・扶養家族や社会保険料など、ご自身の条件を反映した上限額は、
-              <Link
-                href={`/tools/furusato-tax?inc=${level.income}`}
-                className="text-primary underline"
-              >
+              配偶者・扶養家族や社会保険料など、ご自身の条件を反映した上限額は、
+              <Link href={single.href} className="text-primary underline">
                 ふるさと納税の上限額シミュレーター
               </Link>
               で計算してください。あわせて、

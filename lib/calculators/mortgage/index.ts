@@ -34,7 +34,7 @@ export function calculateMortgage(input: MortgageInput): MortgageResult {
     newTotalPayment: Math.round(totalPayment),
   };
 
-  if (prepay > 0 && monthly > 0 && n > 0) {
+  if (prepay > 0 && monthly > 0 && prepayMonth > 0 && prepayMonth < n) {
     let balance = principal;
     let interestPaid = 0;
     let paidOut = 0;

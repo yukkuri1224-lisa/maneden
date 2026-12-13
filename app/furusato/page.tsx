@@ -4,17 +4,17 @@ import Link from "next/link";
 import { Breadcrumb } from "@/components/common/Breadcrumb";
 import { Container } from "@/components/common/Container";
 import { JsonLd } from "@/components/common/JsonLd";
-import { calculateFurusato } from "@/lib/calculators/furusato-tax";
-import { calculateSalaryTakeHome } from "@/lib/calculators/salary-take-home";
-import { formatManYen } from "@/lib/format";
+import { estimateDonation } from "@/lib/longtail/furusato-estimate";
+import { formatYen } from "@/lib/format";
 import { INCOME_LEVELS } from "@/lib/longtail/levels";
 import { itemListJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 
-const title = "年収別ふるさと納税 上限額一覧｜300万〜1500万円の目安";
+const title =
+  "ふるさと納税の年収別上限額｜独身・共働きと配偶者の収入がない場合";
 const description =
-  "年収300万〜1,500万円のふるさと納税 控除上限額（独身・扶養なしの目安）を一覧で確認。各年収のページで自己負担2,000円で寄付できる額の計算方法と注意点を解説しています。";
+  "年収300万〜1,500万円のふるさと納税 控除上限額（独身・共働きと配偶者の収入がない場合）を一覧で確認。各年収のページで自己負担2,000円で寄付できる額の計算方法と注意点を解説しています。";
 
 export const metadata: Metadata = pageMetadata({
   title,
@@ -22,22 +22,11 @@ export const metadata: Metadata = pageMetadata({
   path: "/furusato",
 });
 
-const rows = INCOME_LEVELS.map((l) => {
-  const s = calculateSalaryTakeHome({
-    income: l.income,
-    isOver40: false,
-    hasSpouse: false,
-    dependents: 0,
-  });
-  const limit = calculateFurusato({
-    incomeType: "salary",
-    income: l.income,
-    socialInsurance: s.socialInsurance,
-    hasSpouse: false,
-    dependents: 0,
-  }).donationLimit;
-  return { ...l, limit };
-});
+const rows = INCOME_LEVELS.map((level) => ({
+  ...level,
+  limit: estimateDonation(level.income).limit,
+  spouse: estimateDonation(level.income, true).limit,
+}));
 
 export default function FurusatoHubPage() {
   return (
@@ -60,18 +49,35 @@ export default function FurusatoHubPage() {
         年収別 ふるさと納税 上限額一覧
       </h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        年収（額面）ごとの、自己負担2,000円で寄付できるふるさと納税の控除上限額の目安です（独身・扶養なしの概算）。年収をクリックすると、計算方法や家族構成・控除による違いを確認できます。
+        年収300万〜1,500万円の会社員について、自己負担2,000円に収まる寄付額の目安を比較できます。東京都・40歳未満・扶養親族なしの想定です。年収を選ぶと、高校生の子がいる場合も確認できます。
+      </p>
+      <p className="mt-3 max-w-2xl text-sm leading-6">
+        共働きの場合は、寄付する本人の年収でそれぞれ確認してください。たとえば夫婦の年収が
+        <Link href="/furusato/500" className="text-primary underline">
+          500万円
+        </Link>
+        と
+        <Link href="/furusato/300" className="text-primary underline">
+          300万円
+        </Link>
+        なら、各自の行を使います。独身・共働きの列は配偶者控除・配偶者特別控除がない場合です。
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-md border">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-muted/60">
-              <th className="px-4 py-3 text-left font-semibold">
+              <th className="px-2 py-3 text-left font-semibold sm:px-4">
                 年収（額面）
               </th>
-              <th className="px-4 py-3 text-right font-semibold">
-                控除上限額の目安
+              <th className="px-2 py-3 text-right font-semibold sm:px-4">
+                独身・共働き
+              </th>
+              <th
+                scope="col"
+                className="px-2 py-3 text-right font-semibold sm:px-4"
+              >
+                配偶者の収入なし
               </th>
             </tr>
           </thead>
@@ -81,7 +87,10 @@ export default function FurusatoHubPage() {
                 key={r.slug}
                 className={i % 2 === 1 ? "bg-muted/30" : undefined}
               >
-                <th scope="row" className="px-4 py-2.5 text-left font-medium">
+                <th
+                  scope="row"
+                  className="px-2 py-2.5 text-left font-medium sm:px-4"
+                >
                   <Link
                     href={`/furusato/${r.slug}`}
                     className="text-primary underline underline-offset-2"
@@ -89,8 +98,11 @@ export default function FurusatoHubPage() {
                     年収{r.man}万円
                   </Link>
                 </th>
-                <td className="px-4 py-2.5 text-right tabular-nums">
-                  約{formatManYen(r.limit, 0)}
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4">
+                  {formatYen(r.limit)}
+                </td>
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4">
+                  {formatYen(r.spouse)}
                 </td>
               </tr>
             ))}

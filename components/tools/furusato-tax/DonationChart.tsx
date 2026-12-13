@@ -41,7 +41,7 @@ export default function DonationChart({ result }: { result: FurusatoResult }) {
       <ResponsiveContainer width="100%" height="100%">
         <LineChart
           data={data}
-          margin={{ top: 8, right: 8, bottom: 4, left: 4 }}
+          margin={{ top: 24, right: 8, bottom: 4, left: 4 }}
         >
           <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
           <XAxis

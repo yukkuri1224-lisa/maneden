@@ -118,3 +118,28 @@ test.describe("スマホ幅で横スクロールが出ない", () => {
     });
   }
 });
+
+test("ふるさと納税の残額とリセット、共有URLを確認する", async ({ page }) => {
+  await page.goto("/tools/furusato-tax", { waitUntil: "networkidle" });
+  const input = page.locator("#donated");
+  const status = page.locator("#remaining");
+  await expect(status).toContainText("残りの目安");
+  const initial = await status.innerText();
+  const limit = Number(initial.replace(/[^0-9]/g, ""));
+  expect(limit).toBeGreaterThan(0);
+  const url = page.url();
+
+  await input.fill("１，０００");
+  await expect(status).toContainText(formatYen(limit - 1000));
+  await input.fill(String(limit));
+  await expect(status).toHaveText("残りの目安は0円です");
+  await input.fill(String(limit + 1000));
+  await expect(status).toContainText("1,000円超えています");
+  await input.fill("-1");
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(page).toHaveURL(url);
+
+  await page.getByRole("button", { name: "リセット", exact: true }).click();
+  await expect(input).toHaveValue("");
+  await expect(status).toHaveText(initial);
+});

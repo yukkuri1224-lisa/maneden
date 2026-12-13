@@ -8,7 +8,8 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans:
-    var(--font-geist), var(--font-jp), ui-sans-serif, system-ui, sans-serif;
+    var(--font-geist), system-ui, "Hiragino Sans", "Yu Gothic", Meiryo,
+    sans-serif;
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-serif-jp), ui-serif, "Hiragino Mincho ProN", serif;
   --color-highlight: var(--highlight);

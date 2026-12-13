@@ -38,8 +38,8 @@ export const metadata: Metadata = homeMetadata;
 /** まねでんの方針（旧「選ばれる理由」「使い方」を統合） */
 const principles = [
   {
-    title: "入力した金額は、外に出しません",
-    body: "計算はすべてお使いのブラウザの中で行います。年収や経費などの入力内容がサーバーへ送信・保存されることはありません。",
+    title: "計算はブラウザ内で完結",
+    body: "入力内容の一部はURLに反映されます。共有する前に、金額などの情報を確認してください。",
   },
   {
     title: "登録なしで、何度でも無料",
@@ -60,7 +60,7 @@ const faqs = [
   {
     question: "入力した金額は保存されますか？",
     answer:
-      "いいえ。計算はすべてお使いのブラウザ内で行われ、収入や経費などの情報が外部のサーバーに送信・保存されることはありません。",
+      "ブラウザ内で計算します。入力内容の一部はURLに反映され、閲覧履歴やブックマークに残ることがあります。",
   },
   {
     question: "どんな計算ができますか？",
@@ -148,6 +148,28 @@ export default function Home() {
                 すべてのツールを見る
               </Link>
             </div>
+            <nav
+              aria-label="目的から探す"
+              className="mt-6 divide-y border-y text-sm"
+            >
+              {[
+                ["年収から手取りを調べる", "/take-home"],
+                ["ふるさと納税の年収別上限額を比べる", "/furusato"],
+                ["ふるさと納税の上限額を計算する", "/tools/furusato-tax"],
+              ].map(([label, href]) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="flex items-center justify-between gap-3 py-3 font-medium hover:text-primary"
+                >
+                  {label}
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                </Link>
+              ))}
+            </nav>
           </div>
 
           {/* 明細の例 */}
