@@ -1,12 +1,9 @@
-import { residentBasicDeduction } from "@/lib/calculators/common/salary-income";
+import { spouseAllowance } from "@/lib/calculators/common/spouse";
+import { residentBasicDeductionForIncome } from "@/lib/calculators/common/salary-income";
 import { TAX_TABLES } from "@/lib/constants/tax-tables";
 
 import { consumptionTax } from "./consumptionTax";
-import {
-  basicDeductionIncomeTax,
-  dependentDeduction,
-  spouseDeductionAmount,
-} from "./deductions";
+import { basicDeductionIncomeTax, dependentDeduction } from "./deductions";
 import { clampMin0, floorTo } from "./helpers";
 import { incomeTaxBase, reconstructionTax } from "./incomeTax";
 import { nationalHealthInsurance } from "./nationalHealthInsurance";
@@ -55,7 +52,7 @@ export function calculateFreelanceTax(
   const totalDeductions =
     basicDeductionIncomeTax(businessIncome) +
     dependentDeduction(dependents, itTable.dependentDeduction) +
-    spouseDeductionAmount(hasSpouse, spouseIncome, itTable.spouseDeduction) +
+    (hasSpouse ? spouseAllowance(businessIncome, "income", spouseIncome) : 0) +
     socialInsuranceDeduction;
 
   // 4. 所得税（復興特別所得税を含む）
@@ -70,9 +67,11 @@ export function calculateFreelanceTax(
   // 5. 住民税（控除額が所得税と異なる）
   const taxableResident = clampMin0(
     businessIncome -
-      residentBasicDeduction() -
+      residentBasicDeductionForIncome(businessIncome) -
       dependentDeduction(dependents, rtTable.dependentDeduction) -
-      spouseDeductionAmount(hasSpouse, spouseIncome, rtTable.spouseDeduction) -
+      (hasSpouse
+        ? spouseAllowance(businessIncome, "resident", spouseIncome)
+        : 0) -
       socialInsuranceDeduction,
   );
   const resident = residentTax(taxableResident);

@@ -71,3 +71,15 @@ export function residentBasicDeduction(
 ): number {
   return RESIDENT_TAX_YEARS[fiscalYear].basicDeduction;
 }
+
+// 市原市「基礎控除の控除額（令和8年度及び令和9年度）」
+// https://www.city.ichihara.lg.jp/kurashi/zei/1012806/1002198/1002199.html
+export function residentBasicDeductionForIncome(
+  totalIncome: number,
+  fiscalYear: ResidentTaxFiscalYear = CURRENT_RESIDENT_TAX_FISCAL_YEAR,
+): number {
+  if (totalIncome > 25_000_000) return 0;
+  if (totalIncome > 24_500_000) return 150_000;
+  if (totalIncome > 24_000_000) return 290_000;
+  return residentBasicDeduction(fiscalYear);
+}

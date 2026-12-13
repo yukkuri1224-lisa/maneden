@@ -1,6 +1,7 @@
+import { spouseAllowance } from "@/lib/calculators/common/spouse";
 import {
   basicDeductionIncomeTax,
-  residentBasicDeduction,
+  residentBasicDeductionForIncome,
   residentSalaryIncome,
   salaryIncomeAfterDeduction,
 } from "@/lib/calculators/common/salary-income";
@@ -55,8 +56,12 @@ export function calculateSalaryTakeHome(
   const salaryIncome = salaryIncomeAfterDeduction(income);
   const salaryIncomeResident = residentSalaryIncome(income);
 
-  const spouseIT = input.hasSpouse ? it.spouseDeduction : 0;
-  const spouseRT = input.hasSpouse ? rt.spouseDeduction : 0;
+  const spouseIT = input.hasSpouse
+    ? spouseAllowance(salaryIncome, "income")
+    : 0;
+  const spouseRT = input.hasSpouse
+    ? spouseAllowance(salaryIncomeResident, "resident")
+    : 0;
 
   const deductionsIncomeTax =
     basicDeductionIncomeTax(salaryIncome) +
@@ -64,7 +69,7 @@ export function calculateSalaryTakeHome(
     spouseIT +
     socialInsurance;
   const deductionsResident =
-    residentBasicDeduction() +
+    residentBasicDeductionForIncome(salaryIncomeResident) +
     dependents * rt.dependentDeduction +
     spouseRT +
     socialInsurance;
