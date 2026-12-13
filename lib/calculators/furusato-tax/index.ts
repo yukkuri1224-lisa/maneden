@@ -1,7 +1,7 @@
 import { spouseAllowance } from "@/lib/calculators/common/spouse";
 import {
   basicDeductionIncomeTax,
-  residentBasicDeduction,
+  residentBasicDeductionForIncome,
   residentSalaryIncome,
   salaryIncomeAfterDeduction,
 } from "@/lib/calculators/common/salary-income";
@@ -58,7 +58,7 @@ export function calculateFurusato(input: FurusatoInput): FurusatoResult {
     spouseIT +
     socialInsurance;
   const deductionsResident =
-    residentBasicDeduction() +
+    residentBasicDeductionForIncome(totalIncomeResident) +
     dependents * rt.dependentDeduction +
     spouseRT +
     socialInsurance;

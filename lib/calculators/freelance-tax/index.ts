@@ -1,5 +1,5 @@
 import { spouseAllowance } from "@/lib/calculators/common/spouse";
-import { residentBasicDeduction } from "@/lib/calculators/common/salary-income";
+import { residentBasicDeductionForIncome } from "@/lib/calculators/common/salary-income";
 import { TAX_TABLES } from "@/lib/constants/tax-tables";
 
 import { consumptionTax } from "./consumptionTax";
@@ -67,7 +67,7 @@ export function calculateFreelanceTax(
   // 5. 住民税（控除額が所得税と異なる）
   const taxableResident = clampMin0(
     businessIncome -
-      residentBasicDeduction() -
+      residentBasicDeductionForIncome(businessIncome) -
       dependentDeduction(dependents, rtTable.dependentDeduction) -
       (hasSpouse
         ? spouseAllowance(businessIncome, "resident", spouseIncome)

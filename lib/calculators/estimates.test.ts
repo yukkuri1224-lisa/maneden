@@ -1,3 +1,4 @@
+import { residentBasicDeductionForIncome } from "@/lib/calculators/common/salary-income";
 import { estimateDonation } from "@/lib/longtail/furusato-estimate";
 import { decodeInputFromParams } from "@/lib/calculators/furusato-tax/schema";
 import { INCOME_LEVELS } from "@/lib/longtail/levels";
@@ -230,3 +231,44 @@ test("income pages reproduce all four estimates in the calculator", () => {
     }
   }
 });
+
+for (const [total, deduction] of [
+  [24_000_000, 430_000],
+  [24_000_001, 290_000],
+  [24_500_000, 290_000],
+  [24_500_001, 150_000],
+  [25_000_000, 150_000],
+  [25_000_001, 0],
+]) {
+  test(`resident deduction at total income ${total}`, () => {
+    expect(residentBasicDeductionForIncome(total)).toBe(deduction);
+    const family = { hasSpouse: false, dependents: 0, isOver40: false };
+    const salary = calculateSalaryTakeHome({
+      ...family,
+      income: total + 1_950_000,
+    });
+    const taxable = (social: number) =>
+      Math.floor((total - deduction - social) / 1000) * 1000;
+    expect(salary.taxableIncomeResident).toBe(taxable(salary.socialInsurance));
+    const donation = calculateFurusato({
+      ...family,
+      income: total,
+      incomeType: "business",
+      socialInsurance: 0,
+    });
+    expect(donation.taxableIncomeResident).toBe(taxable(0));
+    const business = calculateFreelanceTax({
+      ...family,
+      revenue: total,
+      expenses: 0,
+      blueReturnDeduction: 0,
+      spouseIncome: 0,
+      invoiceStatus: "exempt",
+      businessCategory: 5,
+    });
+    const base = taxable(
+      business.nationalHealthInsurance + business.nationalPension,
+    );
+    expect(business.residentTax).toBe(base / 10 + 5000);
+  });
+}
