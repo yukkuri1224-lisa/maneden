@@ -71,8 +71,14 @@ export default async function FurusatoLevelPage({
   const family = [
     { label: "独身・共働き（配偶者控除等なし）", ...single },
     { label: "配偶者の収入なし", ...estimateDonation(level.income, true) },
-    { label: "配偶者控除等なし・高校生の子1人", ...estimateDonation(level.income, false, 1) },
-    { label: "配偶者の収入なし・高校生の子1人", ...estimateDonation(level.income, true, 1) },
+    {
+      label: "配偶者控除等なし・高校生の子1人",
+      ...estimateDonation(level.income, false, 1),
+    },
+    {
+      label: "配偶者の収入なし・高校生の子1人",
+      ...estimateDonation(level.income, true, 1),
+    },
   ];
   const note = FURUSATO_NOTES[level.man];
   const { prev, next } = adjacentLevels(level.man);
@@ -186,10 +192,7 @@ export default async function FurusatoLevelPage({
 
       {/* CTA */}
       <div className="mt-8 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-        <Link
-          href={single.href}
-          className={cn(buttonVariants({ size: "lg" }))}
-        >
+        <Link href={single.href} className={cn(buttonVariants({ size: "lg" }))}>
           家族構成を入れて上限額を計算する
           <ArrowRight className="size-4" />
         </Link>
@@ -243,24 +246,28 @@ export default async function FurusatoLevelPage({
           </h2>
           <div className="mt-4 space-y-4 text-sm leading-relaxed text-muted-foreground">
             <p>
-              共働きの場合は寄付する本人の年収で確認します。社会保険料は年額約{formatYen(single.socialInsurance)}です。子は16〜18歳で一般扶養控除の対象とし、配偶者は70歳未満と仮定しています。本人の合計所得が1,000万円を超える場合、配偶者控除は適用されません。
+              共働きの場合は寄付する本人の年収で確認します。社会保険料は年額約
+              {formatYen(single.socialInsurance)}
+              です。子は16〜18歳で一般扶養控除の対象とし、配偶者は70歳未満と仮定しています。本人の合計所得が1,000万円を超える場合、配偶者控除は適用されません。
             </p>
             <ul className="divide-y rounded-lg border">
               {family.map((row) => (
                 <li key={row.label}>
-                  <Link href={row.href} className="flex flex-wrap items-center justify-between gap-2 p-3 hover:bg-muted">
+                  <Link
+                    href={row.href}
+                    className="flex flex-wrap items-center justify-between gap-2 p-3 hover:bg-muted"
+                  >
                     <span>{row.label}</span>
-                    <span className="font-semibold tabular-nums text-primary underline">{formatYen(row.limit)}（条件を変更）</span>
+                    <span className="font-semibold text-primary tabular-nums underline">
+                      {formatYen(row.limit)}（条件を変更）
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
             <p>
               配偶者・扶養家族や社会保険料など、ご自身の条件を反映した上限額は、
-              <Link
-                href={single.href}
-                className="text-primary underline"
-              >
+              <Link href={single.href} className="text-primary underline">
                 ふるさと納税の上限額シミュレーター
               </Link>
               で計算してください。あわせて、

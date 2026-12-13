@@ -20,9 +20,11 @@ export function spouseAllowance(
   spouseIncome = 0,
 ): number {
   if (totalIncome > 10_000_000) return 0;
-  const column = totalIncome <= 9_000_000 ? 1 : totalIncome <= 9_500_000 ? 2 : 3;
-  const row = tax === "resident" && spouseIncome <= 1_000_000
-    ? [100, 33, 22, 11] as const
-    : bands.find(([max]) => spouseIncome <= max * 10_000);
+  const column =
+    totalIncome <= 9_000_000 ? 1 : totalIncome <= 9_500_000 ? 2 : 3;
+  const row =
+    tax === "resident" && spouseIncome <= 1_000_000
+      ? ([100, 33, 22, 11] as const)
+      : bands.find(([max]) => spouseIncome <= max * 10_000);
   return row ? row[column] * 10_000 : 0;
 }

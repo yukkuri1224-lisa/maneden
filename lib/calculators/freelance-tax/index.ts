@@ -3,10 +3,7 @@ import { residentBasicDeduction } from "@/lib/calculators/common/salary-income";
 import { TAX_TABLES } from "@/lib/constants/tax-tables";
 
 import { consumptionTax } from "./consumptionTax";
-import {
-  basicDeductionIncomeTax,
-  dependentDeduction,
-} from "./deductions";
+import { basicDeductionIncomeTax, dependentDeduction } from "./deductions";
 import { clampMin0, floorTo } from "./helpers";
 import { incomeTaxBase, reconstructionTax } from "./incomeTax";
 import { nationalHealthInsurance } from "./nationalHealthInsurance";
@@ -72,7 +69,9 @@ export function calculateFreelanceTax(
     businessIncome -
       residentBasicDeduction() -
       dependentDeduction(dependents, rtTable.dependentDeduction) -
-      (hasSpouse ? spouseAllowance(businessIncome, "resident", spouseIncome) : 0) -
+      (hasSpouse
+        ? spouseAllowance(businessIncome, "resident", spouseIncome)
+        : 0) -
       socialInsuranceDeduction,
   );
   const resident = residentTax(taxableResident);

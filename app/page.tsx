@@ -148,15 +148,25 @@ export default function Home() {
                 すべてのツールを見る
               </Link>
             </div>
-            <nav aria-label="目的から探す" className="mt-6 divide-y border-y text-sm">
+            <nav
+              aria-label="目的から探す"
+              className="mt-6 divide-y border-y text-sm"
+            >
               {[
                 ["年収から手取りを調べる", "/take-home"],
                 ["ふるさと納税の年収別上限額を比べる", "/furusato"],
                 ["ふるさと納税の上限額を計算する", "/tools/furusato-tax"],
               ].map(([label, href]) => (
-                <Link key={href} href={href} className="flex items-center justify-between gap-3 py-3 font-medium hover:text-primary">
+                <Link
+                  key={href}
+                  href={href}
+                  className="flex items-center justify-between gap-3 py-3 font-medium hover:text-primary"
+                >
                   {label}
-                  <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
                 </Link>
               ))}
             </nav>

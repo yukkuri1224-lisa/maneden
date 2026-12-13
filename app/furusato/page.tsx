@@ -11,7 +11,8 @@ import { itemListJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { siteConfig } from "@/lib/site-config";
 
-const title = "ふるさと納税の年収別上限額｜独身・共働きと配偶者の収入がない場合";
+const title =
+  "ふるさと納税の年収別上限額｜独身・共働きと配偶者の収入がない場合";
 const description =
   "年収300万〜1,500万円のふるさと納税 控除上限額（独身・共働きと配偶者の収入がない場合）を一覧で確認。各年収のページで自己負担2,000円で寄付できる額の計算方法と注意点を解説しています。";
 
@@ -52,21 +53,30 @@ export default function FurusatoHubPage() {
       </p>
       <p className="mt-3 max-w-2xl text-sm leading-6">
         共働きの場合は、寄付する本人の年収でそれぞれ確認してください。たとえば夫婦の年収が
-        <Link href="/furusato/500" className="text-primary underline">500万円</Link>と
-        <Link href="/furusato/300" className="text-primary underline">300万円</Link>なら、各自の行を使います。独身・共働きの列は配偶者控除・配偶者特別控除がない場合です。
+        <Link href="/furusato/500" className="text-primary underline">
+          500万円
+        </Link>
+        と
+        <Link href="/furusato/300" className="text-primary underline">
+          300万円
+        </Link>
+        なら、各自の行を使います。独身・共働きの列は配偶者控除・配偶者特別控除がない場合です。
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-md border">
         <table className="w-full border-collapse text-sm">
           <thead>
             <tr className="bg-muted/60">
-              <th className="px-2 sm:px-4 py-3 text-left font-semibold">
+              <th className="px-2 py-3 text-left font-semibold sm:px-4">
                 年収（額面）
               </th>
-              <th className="px-2 sm:px-4 py-3 text-right font-semibold">
+              <th className="px-2 py-3 text-right font-semibold sm:px-4">
                 独身・共働き
               </th>
-              <th scope="col" className="px-2 sm:px-4 py-3 text-right font-semibold">
+              <th
+                scope="col"
+                className="px-2 py-3 text-right font-semibold sm:px-4"
+              >
                 配偶者の収入なし
               </th>
             </tr>
@@ -77,7 +87,10 @@ export default function FurusatoHubPage() {
                 key={r.slug}
                 className={i % 2 === 1 ? "bg-muted/30" : undefined}
               >
-                <th scope="row" className="px-2 sm:px-4 py-2.5 text-left font-medium">
+                <th
+                  scope="row"
+                  className="px-2 py-2.5 text-left font-medium sm:px-4"
+                >
                   <Link
                     href={`/furusato/${r.slug}`}
                     className="text-primary underline underline-offset-2"
@@ -85,10 +98,10 @@ export default function FurusatoHubPage() {
                     年収{r.man}万円
                   </Link>
                 </th>
-                <td className="px-2 sm:px-4 py-2.5 text-right tabular-nums">
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4">
                   {formatYen(r.limit)}
                 </td>
-                <td className="px-2 sm:px-4 py-2.5 text-right tabular-nums">
+                <td className="px-2 py-2.5 text-right tabular-nums sm:px-4">
                   {formatYen(r.spouse)}
                 </td>
               </tr>

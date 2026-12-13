@@ -48,7 +48,9 @@ export function calculateFurusato(input: FurusatoInput): FurusatoResult {
     input.incomeType === "salary" ? residentSalaryIncome(income) : income;
 
   const spouseIT = input.hasSpouse ? spouseAllowance(totalIncome, "income") : 0;
-  const spouseRT = input.hasSpouse ? spouseAllowance(totalIncomeResident, "resident") : 0;
+  const spouseRT = input.hasSpouse
+    ? spouseAllowance(totalIncomeResident, "resident")
+    : 0;
 
   const deductionsIncomeTax =
     basicDeductionIncomeTax(totalIncome) +
