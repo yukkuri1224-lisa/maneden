@@ -29,7 +29,7 @@ jobs:
       NEXT_TELEMETRY_DISABLED: "1"
     steps:
       # CI と同じく「PR を main にマージした状態」で撮る（CI が比べる対象と同じもの）
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
 
