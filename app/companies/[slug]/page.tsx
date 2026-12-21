@@ -15,7 +15,12 @@ import { hasIndustryHub, industrySlug } from "@/lib/companies/industries";
 import { getCompanyRanking } from "@/lib/companies/stats";
 import { NATIONAL_AVERAGE_SALARY } from "@/lib/constants/national-salary";
 import { TAX_YEAR } from "@/lib/constants/tax-tables";
-import { formatManYen } from "@/lib/format";
+import {
+  formatCompanyName,
+  formatFiscalYear,
+  formatManYen,
+  shortCompanyName,
+} from "@/lib/format";
 import { datasetJsonLd, faqJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
 import { siteConfig } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
@@ -35,11 +40,43 @@ export async function generateMetadata({
   const company = getCompanyBySlug(slug);
   if (!company) return {};
 
-  const title = `${company.name}の平均年収は${formatManYen(
-    company.averageSalary,
-    0,
-  )}｜手取りも計算`;
-  const description = `${company.name}（${company.industry}）の平均年収を全国平均・業種平均と比較。平均年齢・勤続年数・従業員数を有価証券報告書ベースで掲載し、この年収での手取り額も計算できます。`;
+  // 検索結果で「社名 年収」に答えが見えるよう、短い社名・金額・決算期を前に置く
+  const name = shortCompanyName(company.name);
+  const salary = formatManYen(company.averageSalary, 0);
+  const fiscalYear = formatFiscalYear(company.fiscalYear);
+  const ranking = getCompanyRanking(company);
+  const nationalDiff = company.averageSalary - NATIONAL_AVERAGE_SALARY.value;
+  const monthlyTakeHome =
+    calculateSalaryTakeHome({
+      income: company.averageSalary,
+      isOver40: (company.averageAge ?? 0) >= 40,
+      hasSpouse: false,
+      dependents: 0,
+    }).netIncome / 12;
+
+  const head = `${name}の平均年収は${salary}${fiscalYear ? `【${fiscalYear}】` : "｜"}`;
+  // 社名が長いと検索結果で切れるため、平均年齢は短い社名のときだけ入れる
+  const age =
+    company.averageAge && head.length <= 30
+      ? `平均年齢${company.averageAge}歳・`
+      : "";
+  const title = `${head}${age}手取りも計算`;
+  const profile = [
+    company.averageAge ? `平均年齢${company.averageAge}歳` : "",
+    company.averageTenure ? `勤続${company.averageTenure}年` : "",
+    company.employees
+      ? `従業員${company.employees.toLocaleString("ja-JP")}人`
+      : "",
+  ]
+    .filter(Boolean)
+    .join("・");
+  const description = [
+    `${name}（${company.industry}）の平均年収は${salary}`,
+    fiscalYear ? `（${fiscalYear}・有価証券報告書）。` : "（有価証券報告書）。",
+    profile ? `${profile}。` : "",
+    `全国平均より${comparePhrase(nationalDiff, "高く", "低く")}、${company.industry}${ranking.industryCount}社中${ranking.industryRank}位。`,
+    `手取りは月約${formatManYen(monthlyTakeHome, 0)}が目安です。`,
+  ].join("");
 
   return pageMetadata({ title, description, path: `/companies/${slug}` });
 }
@@ -244,7 +281,7 @@ export default async function CompanyPage({
         {company.securitiesCode ? `・証券コード ${company.securitiesCode}` : ""}
       </p>
       <h1 className="mt-1 text-2xl font-bold sm:text-3xl">
-        {company.name}の平均年収
+        {formatCompanyName(company.name)}の平均年収
       </h1>
 
       {/* 順位バッジ（スキャン性・重要指標を最上部に） */}

@@ -24,7 +24,7 @@ import { formatJaDate } from "@/lib/seo/page-updates";
 const tool = getToolById("furusato-tax")!;
 
 const description =
-  "給与年収または事業所得と家族構成から、ふるさと納税の上限額を試算できます。すでに寄付した合計額を入力すると、残りの目安も分かります。";
+  "年収と家族構成を入れるだけで、自己負担2,000円で済むふるさと納税の上限額（控除上限）を計算。すでに寄付した額を入れると残りの寄付額もわかります。年収300万〜2,000万円・家族構成別の早見表つき。登録不要・無料。";
 
 /** ビルド時に生成する年収別の限度額早見表 */
 const furusatoTable = buildFurusatoTable();
@@ -58,7 +58,8 @@ const faqs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "ふるさと納税の上限額シミュレーター｜残りの寄付額と年収別早見表",
+  title:
+    "ふるさと納税の上限額計算シミュレーター｜計算式・年収別早見表・残りの寄付額",
   ogTitle: tool.title,
   description,
   path: tool.href,

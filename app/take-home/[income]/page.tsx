@@ -184,7 +184,11 @@ export async function generateMetadata({
     hasSpouse: false,
     dependents: 0,
   });
-  const title = `年収${level.man}万円の手取りはいくら？月収・税金の内訳まで解説`;
+  // 検索結果で答え（手取り額）が見えるよう、金額をタイトルの前半に置く
+  const title = `年収${level.man}万円の手取りは約${formatManYen(
+    r.netIncome,
+    0,
+  )}・月${formatManYen(r.netIncome / 12, 1)}｜税金の内訳【${TAX_YEAR}年】`;
   const description = `年収${level.man}万円（額面）の手取りは約${formatManYen(
     r.netIncome,
     0,

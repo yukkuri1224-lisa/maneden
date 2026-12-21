@@ -51,7 +51,10 @@ export async function generateMetadata({
   if (!level) return {};
   const r = monthlyBreakdown(level.amount);
   return pageMetadata({
-    title: `月収${level.man}万円の手取りはいくら？額面${level.man}万円から引かれる税金と社会保険料`,
+    title: `月収${level.man}万円の手取りは約${formatManYen(
+      r.net,
+      1,
+    )}｜額面から引かれる税金と社会保険料`,
     description: `月収（額面・総支給）${level.man}万円の手取りは約${formatManYen(
       r.net,
       1,

@@ -14,7 +14,7 @@ import { pageMetadata } from "@/lib/seo/metadata";
 const guide = getGuideBySlug("furusato-nouzei")!;
 
 const description =
-  "ふるさと納税の仕組み（実質2,000円で返礼品と税の控除）、上限額の決まり方、やり方（ワンストップ特例・確定申告）、注意点をやさしく解説。自分の上限額はシミュレーターで確認できます。";
+  "ふるさと納税は、好きな自治体に寄付すると自己負担2,000円で返礼品がもらえ、残りが所得税・住民税から差し引かれる制度です。上限額の決まり方、やり方（ワンストップ特例・確定申告）、注意点をわかりやすく解説します。";
 
 const toc = [
   { id: "shikumi", label: "ふるさと納税の仕組み" },
@@ -60,7 +60,7 @@ const faqs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "ふるさと納税とは？仕組み・限度額・やり方をやさしく解説",
+  title: "ふるさと納税とは？仕組み・上限額・やり方と注意点をわかりやすく解説",
   ogTitle: guide.title,
   description,
   path: guide.href,

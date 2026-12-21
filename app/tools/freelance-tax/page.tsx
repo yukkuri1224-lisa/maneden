@@ -76,7 +76,7 @@ const freelanceExamples = (
 });
 
 const description =
-  "売上と経費を入力するだけで、所得税・住民税・国保・消費税とインボイス影響、年間手取り額をリアルタイムに概算。登録不要・完全無料。";
+  "フリーランス・個人事業主・副業の税金を、売上と経費を入れるだけで計算。所得税・住民税・国民健康保険・国民年金・消費税（インボイス）と年間の手取り額がわかります。売上別の計算例つき。登録不要・無料。";
 
 const faqs = [
   {
@@ -108,7 +108,7 @@ const faqs = [
 
 export const metadata: Metadata = pageMetadata({
   title:
-    "フリーランス 税金シミュレーション｜手取り・所得税・住民税・国保を無料計算",
+    "フリーランス・副業の税金シミュレーション｜手取り・所得税・住民税・国保を計算",
   ogTitle: tool.title,
   description,
   path: tool.href,
