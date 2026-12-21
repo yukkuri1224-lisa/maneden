@@ -68,7 +68,7 @@ const salaryExamples = [
 });
 
 const description =
-  "年収（額面）を入力するだけで、健康保険・厚生年金・雇用保険と所得税・住民税を差し引いた会社員の手取り額を概算。手取り率や内訳グラフも表示。登録不要・無料。";
+  "会社員の給料の手取りは、額面から社会保険料（健康保険・厚生年金・雇用保険）と所得税・住民税を引いた金額です。年収を入れるだけで手取り額・手取り率・月の手取りを計算し、内訳もグラフで表示します。登録不要・無料。";
 
 const faqs = [
   {
@@ -99,7 +99,8 @@ const faqs = [
 ];
 
 export const metadata: Metadata = pageMetadata({
-  title: "会社員の手取り計算シミュレーター｜年収から手取り額を無料計算",
+  title:
+    "給料の手取り計算シミュレーター｜年収から手取り額と計算方法がわかる【会社員】",
   ogTitle: tool.title,
   description,
   path: tool.href,

@@ -10,7 +10,7 @@ import { JsonLd } from "@/components/common/JsonLd";
 import { buttonVariants } from "@/components/ui/button";
 import { TAX_YEAR } from "@/lib/constants/tax-tables";
 import { estimateDonation } from "@/lib/longtail/furusato-estimate";
-import { formatYen } from "@/lib/format";
+import { formatManYen, formatYen } from "@/lib/format";
 import {
   adjacentLevels,
   FURUSATO_NOTES,
@@ -51,8 +51,12 @@ export async function generateMetadata({
   if (!level) return {};
 
   const limit = furusatoLimitFor(level.income);
-  const title = `年収${level.man}万円のふるさと納税上限額は？自己負担2,000円で寄付できる額`;
-  const description = `年収${level.man}万円（独身・扶養なし）のふるさと納税の控除上限額は約${formatYen(limit)}が目安。自己負担2,000円で寄付できる金額の計算方法と、家族構成・控除による違いを解説します。`;
+  // 検索結果で答え（上限額）が見えるよう、金額をタイトルの前半に置く
+  const title = `年収${level.man}万円のふるさと納税上限額は約${formatManYen(
+    limit,
+    1,
+  )}（独身）｜家族構成別の目安【${TAX_YEAR}年】`;
+  const description = `年収${level.man}万円（独身・扶養なし）のふるさと納税の控除上限額は約${formatYen(limit)}が目安です。共働き・配偶者や子どもを扶養している場合の上限額、自己負担2,000円で済む寄付額の計算方法も解説します。`;
 
   return pageMetadata({ title, description, path: `/furusato/${income}` });
 }

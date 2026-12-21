@@ -51,7 +51,10 @@ export async function generateMetadata({
   if (!level) return {};
   const r = bonusBreakdown(level.amount);
   return pageMetadata({
-    title: `ボーナス${level.man}万円の手取りはいくら？社会保険料・所得税の内訳`,
+    title: `ボーナス${level.man}万円の手取りは約${formatManYen(
+      r.netBonus,
+      1,
+    )}｜社会保険料・所得税の内訳`,
     description: `ボーナス（賞与）額面${level.man}万円の手取りは約${formatManYen(
       r.netBonus,
       1,

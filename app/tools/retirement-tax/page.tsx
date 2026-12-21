@@ -62,7 +62,7 @@ const retirementExamples = [
 });
 
 const description =
-  "退職金の額と勤続年数から、退職所得控除・所得税・住民税を計算し、手取り額の目安を算出。勤続年数が長いほど税負担が軽くなる仕組みもわかります。登録不要・無料。";
+  "退職金の税金は（退職金−退職所得控除）×1/2に所得税・住民税をかけて計算します。控除は勤続20年まで1年40万円、20年超は1年70万円。退職金と勤続年数を入れるだけで税額と手取りがわかります。登録不要・無料。";
 
 const faqs = [
   {
@@ -94,7 +94,7 @@ const faqs = [
 
 export const metadata: Metadata = pageMetadata({
   title:
-    "退職金の税金・手取り計算シミュレーター｜退職所得控除から手取りを無料計算",
+    "退職金の税金計算シミュレーター｜勤続年数と退職所得控除から手取りを計算",
   ogTitle: tool.title,
   description,
   path: tool.href,

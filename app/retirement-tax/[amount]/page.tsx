@@ -55,7 +55,9 @@ export async function generateMetadata({
   if (!level) return {};
   const { y38, y20 } = summarize(level.amount);
   return pageMetadata({
-    title: `退職金${level.man}万円の税金と手取りは？勤続年数別に計算`,
+    title: `退職金${level.man}万円の税金は${amt(
+      y38.totalTax,
+    )}（勤続38年）｜勤続年数別の手取り一覧`,
     description: `退職金${level.man}万円にかかる税金（所得税・住民税）は、勤続38年なら${amt(
       y38.totalTax,
     )}、勤続20年なら${amt(

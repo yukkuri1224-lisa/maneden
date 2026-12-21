@@ -44,3 +44,17 @@ export function formatFiscalYear(raw?: string): string | undefined {
 export function formatCompanyName(name: string): string {
   return name.normalize("NFKC");
 }
+
+/**
+ * 検索結果のタイトル用の短い企業名。
+ * 「株式会社」などの法人格を前後から外し、検索されやすい呼び名（例「ラクス」「マツダ」）にそろえる。
+ * 外すと空になる場合や、法人格が名前の途中にある場合は、表示用の名前のまま返す。
+ */
+export function shortCompanyName(name: string): string {
+  const display = formatCompanyName(name).trim();
+  const short = display
+    .replace(/^(?:株式会社|有限会社|合同会社)\s*/, "")
+    .replace(/\s*(?:株式会社|有限会社|合同会社)$/, "")
+    .trim();
+  return short || display;
+}

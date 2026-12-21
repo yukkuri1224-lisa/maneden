@@ -57,7 +57,13 @@ export async function generateMetadata({
           general.taxAmount,
         )}。税率・計算式と、何年かに分けた場合の税額も比べました。`;
   return pageMetadata({
-    title: `贈与税${level.man}万円はいくら？特例贈与・一般贈与の税額と計算方法`,
+    // 検索結果で答え（税額）が見えるよう、金額をタイトルに入れる
+    title:
+      special.taxAmount === 0
+        ? `贈与税${level.man}万円はいくら？基礎控除110万円以内なら0円｜申告と計算方法`
+        : `贈与税${level.man}万円はいくら？特例${amt(
+            special.taxAmount,
+          )}・一般${amt(general.taxAmount)}｜計算方法`,
     description,
     path: `/gift-tax/${amount}`,
     type: "article",
